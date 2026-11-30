@@ -1,34 +1,34 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Photoshop 第一堂課</title>
-<meta name="description" content="Photoshop 第一堂課教學講義：點選功能即可查看投影片與操作影片。">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src https://www.youtube-nocookie.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>網頁基礎與前端入門</title>
+<meta name="description" content="網頁基礎與前端入門教學講義：網站目的與類型、版面架構、前端是什麼、DOM tree。點選主題即可查看投影片與參考網站。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src 'none'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23001e36'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' text-anchor='middle' fill='%2331a8ff'%3EPs%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231c1c1e'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='12' text-anchor='middle' fill='%232997ff'%3E%26lt;/%26gt;%3C/text%3E%3C/svg%3E">
 <style>
 /* Layout: artboard workspace — left panel = tool index (like Photoshop's tool panel), right = slides on a canvas */
 :root{
-  --bg:#f4f7fb; --panel:#ffffff; --ink:#0b2238; --muted:#5b6f84; --line:#d6e1ec;
-  --accent:#0b6fc4; --fill:#31a8ff; --accent-soft:#e3f1fd; --anchor:#31a8ff; --on-fill:#001e36;
-  --canvas:#e9eff6; --shadow:0 1px 2px rgba(0,30,54,.08),0 6px 20px rgba(0,30,54,.08);
-  --done:#e8f5ff; --done-line:#7cc4ff;
-  --navy:#001e36; --navy-2:#062c4d; --navy-line:#123a5e; --navy-ink:#e4effa; --navy-muted:#8aa5bf;
+  --bg:#f2f2f7; --panel:#ffffff; --ink:#1d1d1f; --muted:#6e6e73; --line:#d2d2d7;
+  --accent:#0066cc; --fill:#0071e3; --accent-soft:#e8f2fd; --anchor:#0071e3; --on-fill:#ffffff;
+  --canvas:#f2f2f7; --shadow:0 1px 3px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06);
+  --done:#e8f2fd; --done-line:#6aaef2;
+  --navy:#1c1c1e; --navy-2:#2c2c2e; --navy-line:#38383a; --navy-ink:#f5f5f7; --navy-muted:#a1a1a6;
   --f-body:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;
   --f-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   --side:300px;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#03182b; --panel:#0a2640; --ink:#e4effa; --muted:#93abc3; --line:#173d61;
-  --accent:#5cbcff; --fill:#31a8ff; --accent-soft:#0e3658; --anchor:#31a8ff; --on-fill:#001e36;
-  --canvas:#00121f; --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.35);
-  --done:#0c3354; --done-line:#2f86c9; color-scheme:dark}}
+  --bg:#000000; --panel:#1c1c1e; --ink:#f5f5f7; --muted:#a1a1a6; --line:#38383a;
+  --accent:#2997ff; --fill:#0071e3; --accent-soft:#0a2a4d; --anchor:#2997ff; --on-fill:#ffffff;
+  --canvas:#000000; --shadow:0 0 0 .5px rgba(255,255,255,.06);
+  --done:#0a2a4d; --done-line:#2f86c9; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#03182b; --panel:#0a2640; --ink:#e4effa; --muted:#93abc3; --line:#173d61;
-  --accent:#5cbcff; --fill:#31a8ff; --accent-soft:#0e3658; --anchor:#31a8ff; --on-fill:#001e36;
-  --canvas:#00121f; --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.35);
-  --done:#0c3354; --done-line:#2f86c9; color-scheme:dark}
-/* Sidebar and phone top bar are always Photoshop navy, in both themes */
-aside,.topbar{--panel:var(--navy);--bg:var(--navy-2);--ink:var(--navy-ink);--muted:var(--navy-muted);--line:var(--navy-line);--accent:#31a8ff;--accent-soft:#0f3a60;color:var(--ink);color-scheme:dark}
+  --bg:#000000; --panel:#1c1c1e; --ink:#f5f5f7; --muted:#a1a1a6; --line:#38383a;
+  --accent:#2997ff; --fill:#0071e3; --accent-soft:#0a2a4d; --anchor:#2997ff; --on-fill:#ffffff;
+  --canvas:#000000; --shadow:0 0 0 .5px rgba(255,255,255,.06);
+  --done:#0a2a4d; --done-line:#2f86c9; color-scheme:dark}
+/* Sidebar and phone top bar are always graphite, in both themes */
+aside,.topbar{--panel:var(--navy);--bg:var(--navy-2);--ink:var(--navy-ink);--muted:var(--navy-muted);--line:var(--navy-line);--accent:#2997ff;--accent-soft:#0a2a4d;color:var(--ink);color-scheme:dark}
 html,body{height:100%}
 [hidden]{display:none!important}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.6}
@@ -148,9 +148,9 @@ figcaption .teach{font-size:12px}
 .zl{left:0;width:28%;cursor:w-resize}
 .zr{right:0;width:28%;cursor:e-resize}
 .zc{left:28%;right:28%;cursor:zoom-in}
-.arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:30px;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,30,54,.35);transition:background .15s,transform .15s}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:30px;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:background .15s,transform .15s}
 .arrow span{margin-top:-4px}
-.arrow:hover{background:var(--fill);color:var(--on-fill)}
+.arrow:hover{background:var(--fill);color:#fff}
 .arrow:active{transform:translateY(-50%) scale(.94)}
 .arrow.left{left:-23px}.arrow.right{right:-23px}
 .arrow[disabled]{opacity:0;pointer-events:none}
@@ -176,7 +176,7 @@ figcaption .teach{font-size:12px}
 .frame.is-video .zone{display:none}
 .yt-link{font-size:12px;font-weight:400;color:var(--accent);margin-left:8px;white-space:nowrap}
 .dl+.dl{margin-top:16px}
-.help-thumb{aspect-ratio:16/9;display:grid;place-items:center;background:var(--navy);color:var(--fill);border-bottom:1px solid var(--line)}
+.help-thumb{aspect-ratio:16/9;display:grid;place-items:center;background:var(--navy);color:#2997ff;border-bottom:1px solid var(--line)}
 .help-line{margin:12px 0 0;font-size:13px;color:var(--muted)}
 .help-line a,.img-err a{color:var(--accent);font-weight:500}
 .img-err{position:absolute;inset:0;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;text-align:center;padding:24px;background:var(--panel);color:var(--ink);font-size:14px;z-index:1}
@@ -207,6 +207,17 @@ figcaption .teach{font-size:12px}
 .st-note{margin:12px 0 0;padding:8px 12px;border-radius:8px;background:var(--accent-soft);font-size:14px}
 .st-note b{color:var(--accent);margin-right:8px}
 .st-list li::marker{color:var(--accent);font-weight:700}
+/* Reference links */
+.lk{margin-top:24px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.lk h2{font-size:16px;margin:0 0 12px}
+.lk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.lk-a{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:11px 14px;text-decoration:none;color:var(--ink);min-width:0;transition:border-color .15s,transform .15s}
+.lk-a:hover{border-color:var(--fill);transform:translateY(-1px)}
+.lk-a b{font-size:14px;font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.lk-a b span{color:var(--accent);font-weight:500;flex:none}
+.lk-a small{font-family:var(--f-mono);font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lk-a em{font-style:normal;font-size:12px;color:var(--muted)}
+.lk-n{margin:10px 0 0;font-size:12px;color:var(--muted)}
 /* Lightbox */
 .lb{position:fixed;inset:0;background:rgba(10,14,13,.92);display:flex;align-items:center;justify-content:center;z-index:50;padding:calc(env(safe-area-inset-top,0px) + 48px) 16px calc(env(safe-area-inset-bottom,0px) + 48px)}
 .lb img{max-width:100%;max-height:100%;border-radius:4px;background:#fff}
@@ -231,16 +242,16 @@ figcaption .teach{font-size:12px}
 </style></head><body style="margin:0">
 
 <div class="app">
-  <div class="topbar"><b id="tbTitle">Photoshop 第一堂課</b><button id="openSide" type="button">目錄</button></div>
+  <div class="topbar"><b id="tbTitle">網頁基礎與前端入門</b><button id="openSide" type="button">目錄</button></div>
   <aside id="side">
     <button class="close-side" id="closeSide" type="button">關閉</button>
     <div class="brand" id="home" role="button" tabindex="0">
-      <small>Photoshop / Class 01</small>
-      <b>Photoshop 第一堂課</b>
-      <span>影像基礎・圖層・選取・遮色片・輸出</span>
+      <small>Web / Frontend 01</small>
+      <b>網頁基礎與前端入門</b>
+      <span>網站類型・版面架構・前端・DOM tree</span>
     </div>
     <section class="prog" id="prog" aria-label="授課進度"></section>
-    <div class="search"><input id="q" type="search" placeholder="搜尋功能，例如：遮色片、圖層、Ctrl+J" autocomplete="off"></div>
+    <div class="search"><input id="q" type="search" placeholder="搜尋主題，例如：CTA、麵包屑、DOM" autocomplete="off"></div>
     <nav id="nav"></nav>
   </aside>
   <main id="main"><div class="wrap" id="view"></div></main>
@@ -253,150 +264,100 @@ figcaption .teach{font-size:12px}
 
 <script>
 const PAGE_TITLES = [
-"Photoshop 第一堂課","Photoshop 與 Illustrator 怎麼選？","今天的操作順序","今天的操作順序：01 建立文件","點陣影像：照片是由像素組成的",
-"像素尺寸、PPI 與印刷尺寸","RGB 與 CMYK：光和油墨","工作區：先找到四個位置","工作區：左側工具列","工作區：上方選項列",
-"工作區：右側面板","工作區：畫布與縮放","建立第一份文件","開啟與置入：兩種不同用途","操作 01：置入照片與第一次儲存",
-"圖層：把不同內容分開放","整理圖層：讓自己看得懂","操作 02：複製、隱藏與改變順序","移動與自由變形","操作 03：照片縮放與移動",
-"智慧型物件：保留來源資訊","裁切、影像尺寸、版面尺寸","選取範圍：指定這次要處理哪裡","選取工具：依形狀選擇","跟做：選取花朵主體",
-"操作 04：從選取到去背","圖層遮色片：白顯示、黑隱藏","跟做：用筆刷修整遮色片","操作 05：修整花瓣邊緣","調整圖層：保留可修改的調色",
-"操作 06：更換背景與局部調色","基本調色 ①：亮度與對比","基本調色 ②：色相與飽和度","文字工具：建立資訊層級","操作 07：標題、副標與姓名",
-"儲存 PSD，再輸出圖片","操作 08：輸出 JPG 與透明 PNG","25 分鐘練習：FLOWER STUDY","常用快捷鍵｜Windows / Mac","回家作業公告：暖身練習 1",
-"01 建立文件與置入素材","02 選取工具：先抓主體，再修範圍","03 建立遮色片與修整花瓣","04 油漆桶：建立白色背景","05 灰色剪影：用選取範圍填色",
-"06 變形與複製：安排花影背景","07 文字與前後層次","08 繳交前檢查與輸出","回家作業規格：FLOWER STUDY 花卉文字海報",
-"樹木去背：色版、色階、曲線與遮色片","影片：樹木去背操作示範",
-"PS 換色處理：選取與遮色片、色相／飽和度","換色步驟 1：選取不換色範圍，建立遮色片","換色步驟 2：調整色相／飽和度","影片：換色處理操作示範",
-"PS 圖像效果處理：臨界值、加亮／加深與選取顏色範圍","效果步驟 1：去背並獨立圖層","效果步驟 2：臨界值與黑白面積","效果步驟 3：加亮／加深修整細節","效果步驟 4：選取顏色範圍","效果步驟 5：空白圖層填色","效果步驟 6：Illustrator 影像描圖","影片：圖像效果處理操作示範",
-"PS 玻璃反射：高斯模糊、路徑模糊、曝光度與遮色片","玻璃反射步驟 1：去背並獨立圖層","玻璃反射步驟 2：複製物件，放到下層","玻璃反射步驟 3：高斯模糊","玻璃反射步驟 4：路徑模糊","玻璃反射步驟 5：曝光度與遮色片","影片：玻璃反射操作示範",
-"PS 包裝合成：矩形工具、智慧型物件、彎曲變形與混合選項","包裝合成步驟 1：矩形與智慧型物件","包裝合成步驟 2：彎曲變形貼合包裝","包裝合成步驟 3：置入設計並儲存","包裝合成步驟 4：色彩增值與混合選項","包裝合成步驟 5–6：獨立主體與剪裁遮色片","影片：包裝合成操作示範",
-"練習作業 2：護手霜包裝海報","練習作業 2：使用工具與補充技法","作業 2 步驟 1：文件、背景與去背","作業 2 步驟 2：包裝設計與彎曲變形","作業 2 步驟 3：材質混合與範圍限制","作業 2 步驟 4：環繞文字與前後遮擋","作業 2 步驟 5：資訊排版與陰影","作業 2：文字素材與快捷鍵","回家作業公告：練習作業 2",
-"PS 立體環繞文字：文字變形、圓柱體彎曲與圖層前後關係","環繞文字步驟 1：新增文字與準備圖層","環繞文字步驟 2：彎曲變形與圓柱體","環繞文字步驟 3：複製文字，再調整彎曲","環繞文字：圖層順序（前方文字、產品、後方文字）","影片：立體環繞文字操作示範",
-"PS 文字穿透：實心文字在人物後方、外框文字在人物前方","文字穿透步驟 1：文字與智慧型物件","文字穿透步驟 2–3：人物去背與複製","文字穿透：圖層順序（外框、人物、實心文字）","文字穿透步驟 4：連結上下兩層文字","文字穿透步驟 5–6：填滿 0% 與筆畫邊框","影片：文字穿透操作示範",
-"PS 金屬液態效果：橢圓形與圖層樣式製作金屬反光質感","金屬液態步驟 1–2：黑色背景與橢圓形","金屬液態步驟 3：漸層覆蓋","金屬液態步驟 4：斜角和浮雕","金屬液態步驟 4：輪廓設定","金屬液態步驟 5–6：複製與遮色片","金屬液態步驟 7：彎曲變形","影片：金屬液態效果操作示範",
-"PS 商品鏡射：複製圖層、垂直翻轉、遮色片與漸層","商品鏡射步驟 1：黑色背景","商品鏡射步驟 2：商品去背與獨立圖層","商品鏡射步驟 3：複製與垂直翻轉","商品鏡射步驟 4：遮色片漸層淡出","影片：商品鏡射操作示範",
-"PS 白雲後製：黑白調整、濾色混合模式與遮色片","白雲後製步驟 1：照片與智慧型物件","白雲後製步驟 2：黑白調整與天空對比","白雲後製步驟 3：濾色混合模式","白雲後製步驟 4：遮色片與黑色筆刷","影片：白雲後製操作示範",
-"PS 文字結合：文字彎曲、剪裁遮色片與圖層遮色片","文字結合步驟 1–2：文字與智慧型物件","文字結合步驟 3：文字彎曲符合香蕉外型","文字結合步驟 4：香蕉去背與圖層順序","文字結合步驟 5：香蕉紋理剪裁到文字","文字結合步驟 6–7：黑色遮色片與香蕉頭尾","影片：文字結合操作示範",
-"PS 文字環繞：擴張與平滑選取範圍，建立沿著外框的路徑文字","文字環繞步驟 1：載入商品外型選取範圍","文字環繞步驟 2–3：擴張與平滑選取範圍","文字環繞步驟 4：製作工作路徑","文字環繞步驟 5：文字沿著路徑排列","影片：文字環繞操作示範",
-"PS 文字效果：景色模糊與溶解混合模式","文字效果步驟 1：文字與智慧型物件","文字效果步驟 2：景色模糊","文字效果步驟 3：溶解混合模式","影片：文字效果（模糊與溶解）操作示範",
-"PS 復古印刷後製：前景與背景色、畫筆效果、網屏圖樣","復古印刷步驟 1：前景色與背景色","復古印刷步驟 2A：畫筆效果","復古印刷步驟 2B：疊加網屏圖樣","復古印刷步驟 3：暖色復古版本","影片：復古印刷後製操作示範",
-"PS 玻璃效果：高斯模糊與玻璃紋理，搭配形狀剪裁","玻璃效果步驟 1–2：文字與 JPG 轉存","玻璃效果步驟 3–4：置入圖片與高斯模糊","玻璃效果步驟 5：濾鏡收藏館的玻璃效果","玻璃效果步驟 6：形狀與剪裁遮色片","玻璃效果步驟 7：形狀圖層加入陰影","玻璃效果步驟 7：加入細緻的白色筆畫","玻璃效果：圖層順序（玻璃影像依附形狀）","玻璃效果步驟 8：移動玻璃形狀","影片：玻璃效果操作示範",
-"PS 手撕效果：乾性筆刷、圖層遮色片、白色紙邊與陰影","手撕效果步驟 1：照片遮色片與乾性筆刷","手撕效果步驟 2–3：不規則的手撕邊緣","手撕效果步驟 4–5：白色紙邊","手撕效果步驟 6：陰影設定","手撕效果步驟 7：群組與圖層順序","影片：手撕效果操作示範",
-"PS 翻頁效果：正反面影像、智慧型物件、彎曲與陰影","翻頁效果步驟 1–3：正反面與遮色片","翻頁效果步驟 4–5：智慧型物件與彎曲","翻頁效果步驟 6：正反面接縫陰影","翻頁效果步驟 7：背面陰影與內部圖層順序","翻頁效果步驟 8：整張翻頁的投影","翻頁效果：主文件的圖層順序參考","影片：翻頁效果操作示範",
-"PHOTOSHOP 文字翻頁效果：智慧型物件、彎曲、圖層樣式綜合應用","文字翻頁步驟 1–3：背景與文字圖層建置","文字翻頁步驟 4–5：智慧型物件與彎曲變形","文字翻頁步驟 6：上層漸層覆蓋與斜角浮雕","文字翻頁步驟 7：中層模糊與圖層遮色片","文字翻頁步驟 8：下層內陰影與內光暈","文字翻頁步驟 9：圖層結構與群組管理","影片：文字翻頁效果操作示範"];
-const VIDEOS = {176:{id:"hIUC3XxYmN8", title:"PS-翻頁效果(智慧型物件、彎曲、圖層樣式(漸層覆蓋、斜角與浮雕、內陰影、內光暈)、剪裁遮色片、圖層遮色片)"}, 168:{id:"DhyXk637_7U", title:"PS-翻頁效果(智慧型物件、彎曲)"}, 160:{id:"h89Bzu9GmRM", title:"PS-手撕效果(遮色片、畫筆選擇乾性筆刷)"}, 153:{id:"9zTZ-VqQnIA", title:"PS-玻璃效果(轉存圖片、高斯模糊、濾鏡收藏館-玻璃效果、圓型工具、增加圖層樣式(陰影、筆畫)"}, 143:{id:"IC1zkz_h9Sw", title:"PS 復古印刷後製（前景色-黑色、濾鏡-濾鏡收藏館、畫筆效果、網屏圖樣）"}, 137:{id:"2qGF33xptr8", title:"PS-文字效果(模糊效果、溶解圖層)"}, 132:{id:"AJS9-1sf_oM", title:"PS-文字環繞(選取-修改選取範圍-擴張、平滑、文字工具)"}, 126:{id:"oE_-ruUZIbY", title:"PS-文字結合(文字工具、智慧型物件、彎曲變形、圖層遮色片)"}, 119:{id:"zG79Bj-g7tY", title:"PS-白雲後製(照片、影像-調整-黑白、圖層-濾色、遮色片、顏色調整)"}, 113:{id:"AC-K_Z7vGkk", title:"PS-商品鏡射(複製圖層、垂直翻轉、遮色片、漸層)"}, 107:{id:"9d7KhOs1ei8", title:"PS-金屬液態效果(橢圓工具、增加圖層樣式、漸層覆蓋、斜角與浮雕)"}, 99:{id:"dCG3_uErpwg", title:"PS-文字穿透（文字工具、選擇主體、文字轉智慧型物件、筆畫、圖層連結）"}, 51:{id:"WuMMZhMEPzU", title:"PS-樹木去背（色版、色階、曲線、遮色片、筆刷）"}, 92:{id:"C7B0KAhCJI4", title:"PS-立體環繞文字（文字變形、文字彎曲、圖層概念）"}, 77:{id:"NtY8i0KQP1E", title:"PS-包裝合成(矩形工具、智慧型物件、彎曲變形、色彩增值、圖層混合選項)"}, 70:{id:"VmU0tfxqFAw", title:"PS-玻璃反射(高斯模糊、路徑模糊、曝光度、遮色片)"}, 63:{id:"z-mzwSfPXTA", title:"PS-圖像效果處理（臨界值、加亮工具、加深工具、選取顏色範圍）"}, 55:{id:"fQ2SglWQAzA", title:"PS-換色處理(選取不換色的範圍、新增圖層、製作遮色片、色相/飽和度調整)"}};
+"網頁基礎與前端入門","今天的內容：三個部分","Part 1 網站基本概念","做網站之前，先回答兩個問題","CTA 不一定只是單純的按鈕",
+"五種常見的網站類型","企業網站（數量最多）","購物／商務交易網站","活動網站","入口網站",
+"個人網站","網站架構：一個網頁的基本區塊","網站架構：麵包屑 Bread Crumbs","網站架構：五種常見的選單類型","網站結構：頁面之間怎麼串起來",
+"Part 2 前端是什麼？","前端是在使用者裝置上執行的程式","例子：打開 Gmail","每塊畫面背後，都有對應的程式碼","渲染：程式碼變成畫面的四個步驟",
+"為什麼網站常常「先看到、晚一點才能點」？","前端要學的三大區塊","① 視覺層：用「元件」來思考網頁","② 邏輯層：JavaScript 的三件事","③ 透視鏡：DevTools",
+"2-1 重點回顧","Part 3 瀏覽器眼中的網頁，是一棵樹","網頁就是一棵 DOM tree","DOM tree 的兩個關鍵性質","例 1：深色模式（樣式往下傳）",
+"例 2：商品列表的排版（排版也往下傳）","2-2 重點回顧"];
+const VIDEOS = {};
+const L = (n,u,d)=>({n,u,d});
 const GROUPS = [
  {id:"start", label:"開始", sub:"課程概覽", items:[
-  {id:"intro", t:"課程概覽與操作順序", p:[1,2,3]},
+  {id:"intro", t:"課程概覽", p:[1,2]},
  ]},
- {id:"g1", label:"01 建立文件", sub:"尺寸・色彩・工作區", items:[
-  {id:"newdocui", t:"新增文件畫面", p:[4]},
-  {id:"pixel", t:"像素與點陣影像", p:[5]},
-  {id:"ppi", t:"像素尺寸、PPI 與印刷尺寸", p:[6]},
-  {id:"rgb", t:"RGB 與 CMYK", p:[7]},
-  {id:"workspace", t:"工作區四個位置", k:"Ctrl/Cmd+0", p:[8,9,10,11,12]},
-  {id:"newdoc", t:"建立第一份文件", k:"Ctrl/Cmd+N", p:[13]},
-  {id:"place", t:"開啟與置入", p:[14,15]},
+ {id:"g1", label:"01 網站基本概念", sub:"目的・CTA・網站類型", items:[
+  {id:"cta", t:"網站目的與 CTA", p:[3,4,5], links:[
+    L("UNIQLO","https://www.uniqlo.com/jp/ja/"),
+    L("MOUGGAN","https://www.mouggan.com/"),
+    L("UNIPAPA","https://www.unipapa.com/products/uphanger"),
+    L("±0","https://www.plusminuszero.com.tw/"),
+    L("AGODA","https://www.agoda.com/zh-tw/","CTA 是搜尋列"),
+    L("GOOGLE","https://www.google.com.tw/","CTA 是搜尋列"),
+  ]},
+  {id:"types", t:"五種網站類型總覽", p:[6]},
+  {id:"corp", t:"企業網站", p:[7], links:[
+    L("永豐餘 YFY","https://www.yfy.com/tw/index.html","形象型"),
+    L("Apple 台灣","https://www.apple.com/tw/","企業形象兼產品目錄網站"),
+  ]},
+  {id:"shop", t:"購物／商務交易網站", p:[8], links:[
+    L("博客來","https://www.books.com.tw/"),
+    L("UNIQLO","https://www.uniqlo.com/jp/ja/"),
+    L("ALADDIN","https://aladdin-aic.com/"),
+    L("±0","https://www.plusminuszero.com.tw/"),
+    L("MARAIS","https://www.storemarais.com/"),
+    L("UNIPAPA","https://www.unipapa.com/products/uphanger"),
+  ]},
+  {id:"event", t:"活動網站", p:[9], links:[
+    L("台灣設計展","https://www.designexpo.org.tw/zh-TW"),
+    L("草間彌生","https://montue.ntue.edu.tw/%E8%8D%89%E9%96%93%E5%BD%8C%E7%94%9F%E7%9A%84%E3%80%8C%E8%BB%8C%E8%B7%A1%E3%80%8D%E8%88%87%E3%80%8C%E5%A5%87%E8%B7%A1%E3%80%8D-w-collection-more-1951-2005/","北師美術館展覽頁"),
+    L("理財學堂","https://finedu.fubon.org/"),
+    L("COACHELLA","https://www.coachella.com/"),
+    L("日本打工度假","https://demo.designgogo.tw/demo-GS/"),
+    L("日本留學展","https://www.ufjapan.com.tw/2017/"),
+  ]},
+  {id:"portal", t:"入口網站", p:[10], links:[
+    L("104 人力銀行","https://www.104.com.tw/"),
+    L("591 租屋網","https://rent.591.com.tw/list"),
+    L("GOOGLE","https://www.google.com.tw/"),
+    L("YOUTUBE","https://www.youtube.com/"),
+    L("UDN 聯合新聞網","https://udn.com/news/index"),
+    L("YAHOO 奇摩","https://tw.yahoo.com/"),
+  ]},
+  {id:"personal", t:"個人網站", p:[11], links:[
+    L("2TIGERSDESIGN","https://2tigersdesign.com/HOME"),
+    L("K9DESIGN","https://www.k9designstudio.com/projects"),
+    L("ZZZHI.","https://zzzhi.art/"),
+    L("STUDIOPROS","https://www.studiopros.design/"),
+    L("GRANDVITY","https://grandvity.com/"),
+    L("白蕨設計","https://www.whitefern.design/"),
+  ]},
  ]},
- {id:"g2", label:"02 編輯影像", sub:"圖層・變形・選取・遮色片・調色", items:[
-  {id:"layers", t:"圖層與整理圖層", k:"Ctrl/Cmd+J", p:[16,17,18]},
-  {id:"transform", t:"移動與自由變形", k:"V / Ctrl/Cmd+T", p:[19,20]},
-  {id:"smart", t:"智慧型物件", p:[21]},
-  {id:"crop", t:"裁切與影像尺寸", k:"C", p:[22]},
-  {id:"selection", t:"選取範圍與選取工具", k:"M / L / W", p:[23,24]},
-  {id:"subject", t:"選取主體與去背", p:[25,26]},
-  {id:"mask", t:"圖層遮色片", k:"B / D / X", p:[27,28,29]},
-  {id:"adjust", t:"調整圖層與換背景", p:[30,31]},
-  {id:"brightness", t:"亮度與對比", p:[32]},
-  {id:"hue", t:"色相與飽和度", p:[33]},
+ {id:"g2", label:"02 網站架構", sub:"版面區塊・麵包屑・選單・結構", items:[
+  {id:"layout", t:"一個網頁的基本區塊", p:[12]},
+  {id:"crumbs", t:"麵包屑 Bread Crumbs", p:[13]},
+  {id:"menus", t:"五種選單類型", p:[14], links:[
+    L("側邊選單","https://blackramwhisky.com/index.php?lang=en","Black Ram Whisky"),
+    L("橫幅網頁選單","https://hkm.pccu.edu.tw/","文化大學華岡博物館"),
+    L("下拉式網頁選單","https://www.miniusa.com/","MINI USA"),
+    L("漢堡選單","https://www.mouggan.com/","MOUGGAN"),
+    L("混合式選單","https://www.fossil.com/en-us/","FOSSIL"),
+  ], linkNote:"打開網站後，找找看選單放在哪裡、怎麼展開。漢堡選單在手機尺寸最明顯，可以把瀏覽器視窗縮窄看看。"},
+  {id:"structure", t:"網站結構：巢狀與蛛網型", p:[15]},
  ]},
- {id:"g3", label:"03 完成版面", sub:"文字・儲存・輸出", items:[
-  {id:"type", t:"文字工具與標題排版", k:"T", p:[34,35]},
-  {id:"export", t:"儲存 PSD 與輸出 JPG／PNG", k:"Ctrl/Cmd+S", p:[36,37]},
-  {id:"practice", t:"25 分鐘練習：FLOWER STUDY", p:[38]},
-  {id:"keys", t:"常用快捷鍵", p:[39]},
+ {id:"g3", label:"03 前端是什麼？", sub:"課程 2-1", items:[
+  {id:"fe-define", t:"前端的定義與四件事", p:[16,17]},
+  {id:"gmail", t:"例子：打開 Gmail", p:[18], links:[L("Gmail","https://mail.google.com/","打開後點信件、回收件匣，觀察畫面變化")]},
+  {id:"code", t:"前端程式碼：HTML、CSS、JavaScript", p:[19], links:[L("Google 搜尋","https://www.google.com.tw/","按 F12 打開 DevTools，看看搜尋按鈕的 HTML")]},
+  {id:"render", t:"渲染的四個步驟", p:[20,21]},
+  {id:"three", t:"前端要學的三大區塊", p:[22]},
+  {id:"visual", t:"① 視覺層：HTML + CSS", p:[23]},
+  {id:"logic", t:"② 邏輯層：JavaScript", p:[24]},
+  {id:"devtools", t:"③ 透視鏡：DevTools", k:"F12", p:[25]},
+  {id:"recap1", t:"2-1 重點回顧", p:[26]},
  ]},
- {id:"extra", label:"補充教學", sub:"去背・換色・效果・合成", items:[
-  {id:"tree", t:"樹木去背（色版）", k:"Ctrl/Cmd+點縮圖", p:[50,51]},
-  {id:"recolor", t:"換色處理（色相／飽和度）", k:"Ctrl/Cmd+I", p:[52,53,54,55]},
-  {id:"effects", t:"圖像效果處理（臨界值）", k:"O / Ctrl/Cmd+J", p:[56,57,58,59,60,61,62,63]},
-  {id:"glass", t:"玻璃反射（模糊與曝光度）", k:"Ctrl/Cmd+J", p:[64,65,66,67,68,69,70]},
-  {id:"package", t:"包裝合成（智慧型物件與彎曲）", k:"U / Ctrl/Cmd+T", p:[71,72,73,74,75,76,77]},
-  {id:"wraptext", t:"立體環繞文字（彎曲與圖層）", k:"T / Ctrl/Cmd+J", p:[87,88,89,90,91,92]},
-  {id:"textthrough", t:"文字穿透（填滿 0% 與筆畫）", k:"Ctrl/Cmd+J", p:[93,94,95,96,97,98,99], steps:["新增文字，轉成智慧型物件","將人像去背，獨立成一個圖層","文字與去背人像都再各複製一層","最上層文字與下層文字設定連結","最上層文字的「填滿」改成 0%","最上層文字加上筆畫邊框"]},
-  {id:"liquidmetal", t:"金屬液態效果（圖層樣式）", k:"U / fx / Ctrl/Cmd+T", p:[100,101,102,103,104,105,106,107], steps:["背景填滿黑色","畫一個橢圓形","增加圖層樣式（fx）>「漸層覆蓋」","增加圖層樣式（fx）>「斜角和浮雕」，並調整「輪廓」數值","複製一個新的圖層","在橢圓圖層新增圖層遮色片，用黑色筆刷刷掉不要的地方","Ctrl/Cmd+T 變形 >「彎曲」"]},
-  {id:"mirror", t:"商品鏡射（翻轉與漸層遮色片）", k:"Ctrl/Cmd+J / G", p:[108,109,110,111,112,113], steps:["背景填滿黑色","放入商品照，去背並獨立成一個圖層","複製商品圖層，垂直翻轉","在倒影圖層增加遮色片，在遮色片上做黑白漸層"]},
-  {id:"clouds", t:"白雲後製（黑白與濾色）", k:"Ctrl/Cmd+T / B / X", p:[114,115,116,117,118,119], steps:["白雲照片轉成智慧型物件","影像 > 調整 > 黑白，把「藍色」調暗，讓天空與白雲黑白對比明顯","圖層混合模式改成「濾色」","加上遮色片，用黑色筆刷刷掉不要顯示的部分"]},
-  {id:"textmerge", t:"文字結合（剪裁遮色片）", k:"Ctrl/Cmd+T / Alt", p:[120,121,122,123,124,125,126], steps:["新增文字，再複製一份出來使用","把文字轉成智慧型物件","文字 > 變形 > 彎曲，讓文字符合香蕉的外型","香蕉去背、獨立成圖層後再複製一份，把其中一份放在圖層最上層","最上層的香蕉圖層製作剪裁遮色片，讓形狀依附在文字上","最下層的香蕉增加圖層遮色片，先全部填上黑色","用白色筆刷刷左右兩端，把香蕉頭尾顯示出來"]},
-  {id:"pathtext", t:"文字環繞（路徑文字）", k:"Ctrl/Cmd+點縮圖 / T", p:[127,128,129,130,131,132], steps:["在去背圖層的縮圖上按 Ctrl/Cmd＋左鍵，載入外框選取範圍","選取 > 修改 > 擴張，調整數值，不夠就再擴張一次","選取 > 修改 > 平滑","在選取工具狀態下按右鍵，選「製作工作路徑」","用文字工具點在工作路徑上輸入文字，文字就會順著外框走"]},
-  {id:"dissolve", t:"文字效果（模糊與溶解）", k:"T", p:[133,134,135,136,137], steps:["新增文字，轉換成智慧型物件","濾鏡 > 模糊收藏館 > 景色模糊，調整數值","圖層混合模式改成「溶解」"]},
-  {id:"retroprint", t:"復古印刷後製（濾鏡收藏館）", k:"D / X", p:[138,139,140,141,142,143], steps:["先把前景色設成黑色、背景色設成白色","濾鏡 > 濾鏡收藏館 > 素描 > 畫筆效果，再按「＋」加上「網屏圖樣」","想多一層不同顏色的復古感，把前景色和背景色換成暖色調，再套一次濾鏡"], note:"前景色是濾鏡產生效果時的顏色，背景色是濾鏡產生時的底色。"},
-  {id:"glassfx", t:"玻璃效果（濾鏡與剪裁）", k:"U / Alt", p:[144,145,146,147,148,149,150,151,152,153], steps:["新增文字","檔案 > 另存新檔，存成 JPG","把 JPG 置入回原本的檔案","選取置入的圖片，濾鏡 > 模糊 > 高斯模糊","濾鏡收藏館 > 扭曲 > 玻璃效果，調整數值","用橢圓工具（或任何形狀）畫出範圍，製作剪裁遮色片"], note:"移動時要移動的是做剪裁遮色片的那個形狀，不是上方的玻璃影像。"},
-  {id:"tornpaper", t:"手撕效果（乾性筆刷）", k:"B / X / Ctrl/Cmd+G", p:[154,155,156,157,158,159,160], steps:["照片新增圖層遮色片，筆刷選擇「乾性筆刷」","用黑色筆刷沿著照片描出邊框，距離不用完全一樣，才有手撕感","把四周剩下沒塗到的地方也刷黑","新增一個圖層，放在照片圖層下面","在新圖層用白色乾性筆刷刷出紙邊","選取照片圖層 > fx > 陰影","把照片和白色筆刷的圖層一起群組"]},
-  {id:"pagecurl", t:"翻頁效果（智慧型物件與彎曲）", k:"M / Ctrl/Cmd+T / B", p:[161,162,163,164,165,166,167,168], steps:["把正反兩面都放進檔案裡","背面放上層，正面放下層","選取背面圖層，用矩形選取工具框出範圍，加上圖層遮色片","正反面一起選取，按右鍵「轉換為智慧型物件」","變形 > 彎曲，調整翻起的弧度","用柔邊黑色筆刷刷正面與背面的接縫處","在最上層新增圖層，同樣刷柔邊黑色筆刷，再對背面圖層製作剪裁遮色片（可參考圖層圖）","圖層 > fx > 陰影"]},
-  {id:"textcurl", t:"文字翻頁效果（圖層樣式綜合）", k:"fx / Ctrl/Cmd+G", p:[169,170,171,172,173,174,175,176], steps:["加入背景色，可以放一張材質，圖層混合模式選「色彩增值」","新增文字，再複製成上、中、下共三個文字圖層","把中層文字改成黑色（之後做陰影用）","三個文字圖層都轉換成智慧型物件","先選最上層：變形 > 先「傾斜」調整，再用「彎曲」調整","上層：fx > 「漸層覆蓋」與「斜角和浮雕」","中層：高斯模糊，或模糊收藏館 >「移軸模糊」；再加圖層遮色片，用黑色筆刷刷掉多餘的地方","下層：fx > 「內陰影」與「內光暈」","上、中、下三層調整好後群組起來，就能依需要移動排版"]},
+ {id:"g4", label:"04 網頁是一棵樹", sub:"課程 2-2・DOM tree", items:[
+  {id:"dom", t:"DOM tree 與節點", p:[27,28]},
+  {id:"rules", t:"父子節點的兩個性質", p:[29]},
+  {id:"darkmode", t:"例 1：深色模式", p:[30]},
+  {id:"container", t:"例 2：容器與排版", p:[31]},
+  {id:"recap2", t:"2-2 重點回顧", p:[32]},
  ]},
- {id:"hw", label:"回家作業", sub:"暖身練習 1・FLOWER STUDY", items:[
-  {id:"hwbrief", t:"作業公告與規格", p:[40,49]},
-  {id:"hw1", t:"01 建立文件與置入素材", p:[41]},
-  {id:"hw2", t:"02 選取主體與修範圍", k:"Shift / Alt", p:[42]},
-  {id:"hw3", t:"03 遮色片修整花瓣", p:[43]},
-  {id:"hw4", t:"04 油漆桶白色背景", p:[44]},
-  {id:"hw5", t:"05 灰色剪影", p:[45]},
-  {id:"hw6", t:"06 變形與複製花影", p:[46]},
-  {id:"hw7", t:"07 文字與前後層次", p:[47]},
-  {id:"hw8", t:"08 繳交前檢查與輸出", p:[48]},
- ]},
- {id:"hw2", label:"回家作業 2", sub:"練習作業 2・護手霜包裝海報", copy:["HAND CREAM","IRIS EXTRACT","50 mL","Inspired by nature. Made for your hands.","Nourish your skin, soften your day.","DAILY MOISTURE"], items:[
-  {id:"hw2brief", t:"作業公告與成品參考", p:[78,86]},
-  {id:"hw2tools", t:"使用工具與補充技法", p:[79]},
-  {id:"hw2s1", t:"步驟 1：文件、背景與去背", p:[80]},
-  {id:"hw2s2", t:"步驟 2：包裝設計與彎曲變形", k:"Ctrl/Cmd+T", p:[81]},
-  {id:"hw2s3", t:"步驟 3：材質混合與範圍限制", p:[82]},
-  {id:"hw2s4", t:"步驟 4：環繞文字與前後遮擋", k:"P / T", p:[83]},
-  {id:"hw2s5", t:"步驟 5：資訊排版與陰影", p:[84]},
-  {id:"hw2text", t:"文字素材與快捷鍵", p:[85]},
- ]},
- {id:"info", label:"資源與說明", sub:"下載・網頁打不開時", items:[
-  {id:"downloads", t:"補充資料下載", p:[], dl:true},
+ {id:"info", label:"資源與說明", sub:"參考網站・網頁打不開時", items:[
+  {id:"links", t:"參考網站總表", p:[], dl:true},
   {id:"help", t:"資安與防毒說明", p:[], help:true},
  ]},
-];
-const DOWNLOADS = [
- {file:"downloads/flower-practice.png", name:"Photoshop_第一堂_花卉練習.png", title:"花卉練習照片", desc:"課堂與作業使用的素材照片。用「檔案 → 置入嵌入物件」放進 1080 × 1080 文件。", spec:"PNG・1536 × 1024 px", thumb:"downloads/flower-thumb.webp", pages:[5,15,25,26,38,41], group:"課堂與作業素材"},
- {file:"downloads/flower-study-example.jpg", name:"FLOWER_STUDY_作業範例.jpg", title:"FLOWER STUDY 作業範例", desc:"回家作業完成圖參考。版面配置可參考，學號與姓名請換成自己的。", spec:"JPG・1080 × 1080 px", thumb:"downloads/example-thumb.webp", pages:[38,40,47,48,49], group:"課堂與作業素材"},
- {file:"downloads/tree.jpg", name:"樹木去背_樹木.jpg", title:"樹木照片", desc:"樹木去背練習主圖。用色版找出樹與天空對比最明顯的一個。", spec:"JPG・2576 × 1724 px", thumb:"downloads/tree-thumb.webp", pages:[50,51], group:"樹木去背練習素材"},
- {file:"downloads/sky.jpg", name:"樹木去背_夕陽天空.jpg", title:"夕陽天空背景", desc:"去背完成後，放在樹木圖層下方當新背景。", spec:"JPG・2576 × 1720 px", thumb:"downloads/sky-thumb.webp", pages:[50,51], group:"樹木去背練習素材"},
- {file:"downloads/portrait-stripes.jpg", name:"去背練習_人像_條紋上衣.jpg", title:"人像：條紋上衣", desc:"淺色背景人像，可練習選取主體、修整髮絲與遮色片。", spec:"JPG・2576 × 1717 px", thumb:"downloads/portrait-stripes-thumb.webp", pages:[], group:"其他去背練習素材"},
- {file:"downloads/portrait-pointing.jpg", name:"去背練習_人像_手指方向.jpg", title:"人像：手指方向", desc:"淺色背景人像，練習選取主體後再換背景或排文字。", spec:"JPG・2576 × 1717 px", thumb:"downloads/portrait-pointing-thumb.webp", pages:[], group:"其他去背練習素材"},
- {file:"downloads/apples-stack.jpg", name:"去背練習_青蘋果_疊放.jpg", title:"青蘋果：疊放", desc:"直式白底素材，適合練習快速選取與陰影保留。", spec:"JPG・1534 × 2576 px", thumb:"downloads/apples-stack-thumb.webp", pages:[], group:"其他去背練習素材"},
- {file:"downloads/apples-three.jpg", name:"去背練習_青蘋果_三顆.jpg", title:"青蘋果：三顆", desc:"換色處理練習主圖。選取背景與果梗保護起來，再用色相／飽和度把蘋果換色。", spec:"JPG・2576 × 2576 px", thumb:"downloads/apples-three-thumb.webp", pages:[52,53,54,55], group:"換色處理練習素材"},
- {file:"downloads/fish-betta.jpg", name:"圖像效果_鬥魚_黑底.jpg", title:"鬥魚（黑底）", desc:"圖像效果處理練習主圖。魚鰭線條多，適合用臨界值與加亮／加深做出版畫感。", spec:"JPG・1721 × 2576 px", thumb:"downloads/fish-betta-thumb.webp", pages:[56,57,58,59,60,61,62,63], group:"圖像效果處理練習素材"},
- {file:"downloads/fish-tetra.jpg", name:"圖像效果_燈魚_白底.jpg", title:"燈魚（白底）", desc:"白底素材，練習選取主體、臨界值與選取顏色範圍。", spec:"JPG・2576 × 1923 px", thumb:"downloads/fish-tetra-thumb.webp", pages:[56,57,58,59,60,61,62,63], group:"圖像效果處理練習素材"},
- {file:"downloads/glass-bottle.jpg", name:"玻璃反射_範例圖片.jpg", title:"玻璃瓶範例圖片", desc:"玻璃反射練習用圖。先把玻璃瓶去背，再用高斯模糊與路徑模糊做出反射拖影。", spec:"JPG・1717 × 2576 px", thumb:"downloads/glass-bottle-thumb.webp", pages:[64,65,66,67,68,69,70], group:"玻璃反射練習素材"},
- {file:"downloads/orchid.jpg", name:"包裝合成_素材_蘭花.jpg", title:"蘭花", desc:"包裝合成素材。放進「包裝設計」智慧型物件，再用彎曲變形貼合包裝。", spec:"JPG・1812 × 2576 px", thumb:"downloads/orchid-thumb.webp", pages:[71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86], group:"包裝合成練習素材"},
- {file:"downloads/betta-red.jpg", name:"包裝合成_素材_紅色鬥魚.jpg", title:"紅色鬥魚（黑底）", desc:"包裝合成素材。黑底圖片搭配色彩增值，黑色部分會自然消失。", spec:"JPG・1717 × 2576 px", thumb:"downloads/betta-red-thumb.webp", pages:[71,72,73,74,75,76,77], group:"包裝合成練習素材"},
- {file:"downloads/glass-bottle.jpg", name:"包裝合成_素材_玻璃瓶.jpg", title:"玻璃瓶與滴管", desc:"包裝合成素材，也是玻璃反射的練習圖。可當包裝上的設計圖案。", spec:"JPG・1717 × 2576 px", thumb:"downloads/glass-bottle-thumb.webp", pages:[71,72,73,74,75,76,77], group:"包裝合成練習素材"},
- {file:"downloads/hw2-example.jpg", name:"練習作業2_護手霜海報_範例.jpg", title:"作業 2 完成範例", desc:"護手霜包裝海報參考圖。可自行調整配色與構圖，學號姓名換成自己的。", spec:"JPG・1080 × 1080 px", thumb:"downloads/hw2-example-thumb.webp", pages:[78,79,80,81,82,83,84,85,86], group:"練習作業 2 素材"},
- {file:"downloads/tube-silver-pink.jpg", name:"練習作業2_軟管_銀色粉底.jpg", title:"銀色軟管（粉色背景）", desc:"包裝主體素材，範例使用的就是這張。", spec:"JPG・1719 × 2576 px", thumb:"downloads/tube-silver-pink-thumb.webp", pages:[78,79,80,81,82,83,84,85,86,87,88,89,90,91,92], group:"練習作業 2 素材"},
- {file:"downloads/tube-white.jpg", name:"練習作業2_軟管_白色.jpg", title:"白色軟管", desc:"包裝主體素材，可換成其他造型的軟管練習。", spec:"JPG・1717 × 2576 px", thumb:"downloads/tube-white-thumb.webp", pages:[78,79,80,81,82,83,84,85,86], group:"練習作業 2 素材"},
- {file:"downloads/tube-silver-drops.jpg", name:"練習作業2_軟管_銀色水珠.jpg", title:"銀色軟管（水珠）", desc:"包裝主體素材，表面有水珠，適合練習色彩增值與混合選項保留質感。", spec:"JPG・1719 × 2576 px", thumb:"downloads/tube-silver-drops-thumb.webp", pages:[78,79,80,81,82,83,84,85,86], group:"練習作業 2 素材"},
- {file:"downloads/runner.jpg", name:"文字穿透_素材_跑步人像.jpg", title:"跑步人像（白底）", desc:"文字穿透練習主圖。用「選取 > 主體」去背後，讓文字穿過人物前後。", spec:"JPG・2576 × 1717 px", thumb:"downloads/runner-thumb.webp", pages:[93,94,95,96,97,98,99], group:"文字穿透練習素材"},
- {file:"downloads/headphones.jpg", name:"商品鏡射_素材_粉色耳機.jpg", title:"粉色耳機（白底）", desc:"商品鏡射練習主圖。去背後放到黑色背景上，再複製、垂直翻轉做出倒影。", spec:"JPG・2147 × 2576 px", thumb:"downloads/headphones-thumb.webp", pages:[108,109,110,111,112,113], group:"商品鏡射練習素材"},
- {file:"downloads/houses.jpg", name:"白雲後製_背景_彩色房屋.jpg", title:"彩色房屋（背景照片）", desc:"白雲後製的背景照片。上方留白的藍天，用來放入白雲素材。", spec:"JPG・1718 × 2576 px", thumb:"downloads/houses-thumb.webp", pages:[114,115,116,117,118,119], group:"白雲後製練習素材"},
- {file:"downloads/clouds-many.jpg", name:"白雲後製_素材_多朵白雲.jpg", title:"白雲素材（多朵）", desc:"藍天白雲素材，雲朵多、層次豐富，適合用黑白調整壓暗天空。", spec:"JPG・2576 × 1717 px", thumb:"downloads/clouds-many-thumb.webp", pages:[114,115,116,117,118,119], group:"白雲後製練習素材"},
- {file:"downloads/cloud-single.jpg", name:"白雲後製_素材_單朵白雲.jpg", title:"白雲素材（單朵）", desc:"單朵白雲，邊緣清楚，最容易練習濾色與遮色片。", spec:"JPG・2576 × 1717 px", thumb:"downloads/cloud-single-thumb.webp", pages:[114,115,116,117,118,119], group:"白雲後製練習素材"},
- {file:"downloads/banana.jpg", name:"文字結合_素材_香蕉.jpg", title:"香蕉（白底）", desc:"文字結合練習主圖。去背後複製兩份，一份剪裁到文字裡，一份用遮色片露出頭尾。", spec:"JPG・2576 × 1745 px", thumb:"downloads/banana-thumb.webp", pages:[120,121,122,123,124,125,126], group:"文字結合練習素材"},
- {file:"downloads/headphones-green.png", name:"文字環繞_素材_綠色耳機_去背.png", title:"綠色耳機（已去背 PNG）", desc:"文字環繞練習主圖，背景已透明。直接 Ctrl/Cmd＋點縮圖就能載入外框選取範圍。", spec:"PNG・3000 × 2000 px・透明背景", thumb:"downloads/headphones-green-thumb.webp", pages:[127,128,129,130,131,132], group:"文字環繞練習素材"},
- {file:"downloads/retro-portrait.jpg", name:"復古印刷_素材_人像.jpg", title:"人像（米色毛衣）", desc:"復古印刷後製練習主圖。明暗層次多，套畫筆效果與網屏圖樣後紋理明顯。", spec:"JPG・735 × 891 px", thumb:"downloads/retro-portrait-thumb.webp", pages:[138,139,140,141,142,143], group:"復古印刷後製練習素材"},
- {file:"downloads/glass-portrait.jpg", name:"玻璃效果_素材_人像.jpg", title:"人像（針織外套）", desc:"玻璃效果練習主圖。加上文字後轉存 JPG，再做高斯模糊與玻璃紋理。", spec:"JPG・736 × 1104 px", thumb:"downloads/glass-portrait-thumb.webp", pages:[144,145,146,147,148,149,150,151,152,153], group:"玻璃效果練習素材"},
- {file:"downloads/retro-portrait.jpg", name:"手撕效果_素材_人像.jpg", title:"人像（米色毛衣）", desc:"手撕效果練習主圖（與復古印刷後製同一張）。用黑色乾性筆刷在遮色片上描出手撕邊緣。", spec:"JPG・735 × 891 px", thumb:"downloads/retro-portrait-thumb.webp", pages:[154,155,156,157,158,159,160], group:"手撕效果練習素材"},
- {file:"downloads/note1000-front.jpg", name:"翻頁效果_素材_1000元_正面.jpg", title:"1000 元正面", desc:"翻頁效果練習素材。已加上「樣張」浮水印，僅供課堂練習。", spec:"JPG・1400 × 608 px", thumb:"downloads/note1000-front-thumb.webp", pages:[161,162,163,164,165,166,167,168], group:"翻頁效果練習素材"},
- {file:"downloads/note1000-back.jpg", name:"翻頁效果_素材_1000元_背面.jpg", title:"1000 元背面", desc:"翻頁效果練習素材，與 1000 元正面搭配使用。已加上「樣張」浮水印，僅供課堂練習。", spec:"JPG・1400 × 608 px", thumb:"downloads/note1000-back-thumb.webp", pages:[161,162,163,164,165,166,167,168], group:"翻頁效果練習素材"},
- {file:"downloads/note2000-front.jpg", name:"翻頁效果_素材_2000元_正面.jpg", title:"2000 元正面", desc:"翻頁效果練習素材。已加上「樣張」浮水印，僅供課堂練習。", spec:"JPG・1400 × 587 px", thumb:"downloads/note2000-front-thumb.webp", pages:[161,162,163,164,165,166,167,168], group:"翻頁效果練習素材"},
- {file:"downloads/note2000-back.jpg", name:"翻頁效果_素材_2000元_背面.jpg", title:"2000 元背面", desc:"翻頁效果練習素材，與 2000 元正面搭配使用。已加上「樣張」浮水印，僅供課堂練習。", spec:"JPG・1400 × 587 px", thumb:"downloads/note2000-back-thumb.webp", pages:[161,162,163,164,165,166,167,168], group:"翻頁效果練習素材"},
- {file:"downloads/paper-texture.jpg", name:"文字翻頁_素材_白色紙張材質.jpg", title:"白色紙張材質", desc:"背景材質，圖層混合模式設為「色彩增值」，讓畫面有紙張紋理。", spec:"JPG・2576 × 2576 px", thumb:"downloads/paper-texture-thumb.webp", pages:[169,170,171,172,173,174,175,176], group:"文字翻頁效果練習素材"},
- {file:"downloads/thousand-island-lake.jpg", name:"文字翻頁_素材_千島湖.jpg", title:"千島湖風景", desc:"翻頁文字底下露出的風景照，可剪裁到下層文字裡。", spec:"JPG・2576 × 1711 px", thumb:"downloads/thousand-island-lake-thumb.webp", pages:[169,170,171,172,173,174,175,176], group:"文字翻頁效果練習素材"},
- {file:"downloads/taipei-night.jpg", name:"文字翻頁_素材_台北夜景.jpg", title:"台北夜景", desc:"翻頁文字底下露出的城市夜景，可換成不同氛圍的版本。", spec:"JPG・2576 × 1716 px", thumb:"downloads/taipei-night-thumb.webp", pages:[169,170,171,172,173,174,175,176], group:"文字翻頁效果練習素材"},
- {file:"downloads/taipei-sunset.jpg", name:"文字翻頁_素材_台北夕陽.jpg", title:"台北夕陽天際線", desc:"翻頁文字底下露出的城市風景，暖色調。", spec:"JPG・2576 × 1718 px", thumb:"downloads/taipei-sunset-thumb.webp", pages:[169,170,171,172,173,174,175,176], group:"文字翻頁效果練習素材"},
 ];
 
 const IMG = Array.from({length:PAGE_TITLES.length},(_,i)=>`slides/p-${String(i+1).padStart(2,"0")}.webp`);
@@ -413,7 +374,7 @@ function buildNav(){
   nav.innerHTML = GROUPS.map(g=>`<div class="grp" data-g="${g.id}">
     <div class="grp-h"><b>${esc(g.label)}</b><small>${esc(g.sub)}</small></div>
     ${g.items.map(it=>`<button class="item" type="button" data-id="${it.id}"><i class="dot"></i><span class="nm">${esc(it.t)}</span>${it.k?`<kbd>${esc(it.k)}</kbd>`:""}<span class="st"></span></button>`).join("")}
-  </div>`).join("") + `<div class="empty" id="empty" hidden>找不到符合的功能，換個關鍵字試試。</div>`;
+  </div>`).join("") + `<div class="empty" id="empty" hidden>找不到符合的主題，換個關鍵字試試。</div>`;
   nav.addEventListener("click",e=>{const b=e.target.closest(".item"); if(b) go(b.dataset.id)});
 }
 function filter(q){
@@ -422,7 +383,7 @@ function filter(q){
     let vis=0;
     gEl.querySelectorAll(".item").forEach(b=>{
       const it=byId[b.dataset.id];
-      const hay=(it.t+" "+(it.k||"")+" "+it.p.map(n=>PAGE_TITLES[n-1]).join(" ")+" "+it.g.label).toLowerCase();
+      const hay=(it.t+" "+(it.k||"")+" "+it.p.map(n=>PAGE_TITLES[n-1]).join(" ")+" "+it.g.label+" "+(it.links||[]).map(l=>l.n).join(" ")).toLowerCase();
       const ok=!q||hay.includes(q); b.hidden=!ok; if(ok)vis++;
     });
     gEl.hidden=!vis; if(vis)any=true;
@@ -436,22 +397,22 @@ function card(it){
 }
 function cardInner(it){
   if(it.help) return `<button class="card" type="button" data-id="${it.id}"><div class="help-thumb" aria-hidden="true"><svg viewBox="0 0 48 48" width="56" height="56"><path d="M24 4 8 10v12c0 10 7 18 16 22 9-4 16-12 16-22V10L24 4Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="m17 24 5 5 9-10" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="cb"><span class="ct">${esc(it.t)}</span><span class="cm"><span>防毒擋住時看這裡</span></span></div></button>`;
-  if(it.dl) return `<button class="card" type="button" data-id="${it.id}"><img src="${DOWNLOADS[0].thumb}" alt="" loading="lazy"><div class="cb"><span class="ct">${esc(it.t)}</span><span class="cm"><span>${DOWNLOADS.length} 個檔案</span><span class="kbd">下載</span></span></div></button>`;
-  return `<button class="card" type="button" data-id="${it.id}"><img src="${TH[it.p[0]-1]}" alt="" loading="lazy"><div class="cb"><span class="ct">${esc(it.t)}</span><span class="cm"><span>${range(it.p)}</span>${it.k?`<span class="kbd">${esc(it.k)}</span>`:""}</span></div></button>`;
+  if(it.dl) return `<button class="card" type="button" data-id="${it.id}"><div class="help-thumb" aria-hidden="true"><svg viewBox="0 0 48 48" width="56" height="56"><path d="M20 28 28 20M17 23l-4 4a6 6 0 0 0 8 8l4-4M31 25l4-4a6 6 0 0 0-8-8l-4 4" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="cb"><span class="ct">${esc(it.t)}</span><span class="cm"><span>${allLinks().length} 個網站</span><span class="kbd">另開新分頁</span></span></div></button>`;
+  return `<button class="card" type="button" data-id="${it.id}"><img src="${TH[it.p[0]-1]}" alt="" loading="lazy"><div class="cb"><span class="ct">${esc(it.t)}</span><span class="cm"><span>${range(it.p)}</span>${it.links&&it.links.length?`<span class="kbd">${it.links.length} 個範例 ↗</span>`:it.k?`<span class="kbd">${esc(it.k)}</span>`:""}</span></div></button>`;
 }
 function renderHome(){
-  view.innerHTML = `<div class="hero"><div class="eyebrow">Adobe Photoshop ・ 多媒體設計</div>
-    <h1>Photoshop 第一堂課：從像素、圖層到 FLOWER STUDY 海報</h1>
-    <p>點選任一功能，直接看那一部分的教學投影片。左側目錄可隨時切換，也能用搜尋找工具名稱或快捷鍵。</p>
-    <div class="how"><span>點投影片可放大</span><span>← → 鍵切換功能</span><span>共 ${PAGE_TITLES.length} 頁・${ALL.length} 個主題</span></div><p class="help-line">網頁打不開、顯示不安全或圖片出不來？看 <a href="#help">資安與防毒說明</a>。</p></div>
+  view.innerHTML = `<div class="hero"><div class="eyebrow">Web Design ・ Frontend</div>
+    <h1>網頁基礎與前端入門：從網站目的到 DOM tree</h1>
+    <p>點選任一主題，直接看那一部分的教學投影片；有參考網站的主題，下方可以直接連出去看範例。左側目錄可隨時切換，也能用搜尋找主題。</p>
+    <div class="how"><span>點投影片可放大</span><span>← → 鍵切換主題</span><span>共 ${PAGE_TITLES.length} 頁・${ALL.length} 個主題</span></div><p class="help-line">網頁打不開、顯示不安全或圖片出不來？看 <a href="#help">資安與防毒說明</a>。</p></div>
     ${GROUPS.map(g=>`<section class="sec"><div class="sec-h"><h2>${esc(g.label)}</h2><small>${esc(g.sub)}</small></div><div class="grid">${g.items.map(card).join("")}</div></section>`).join("")}`;
   view.querySelectorAll(".card").forEach(c=>c.onclick=()=>go(c.dataset.id));
-  $("#tbTitle").textContent="Photoshop 第一堂課";
+  $("#tbTitle").textContent="網頁基礎與前端入門";
   markAll();
 }
 let cur=null;
 // ===== 授課進度：勾選已上過的頁面，存在這台電腦的瀏覽器 =====
-const PKEY="photoshop-class01-taught-v1";
+const PKEY="web-frontend-class01-taught-v1";
 let taught=new Set(), storeOK=true;
 try{const s=JSON.parse(localStorage.getItem(PKEY)||"[]"); if(Array.isArray(s)) taught=new Set(s.filter(n=>Number.isInteger(n)&&n>=1&&n<=PAGE_TITLES.length));}catch(e){storeOK=false}
 function saveTaught(){try{localStorage.setItem(PKEY,JSON.stringify([...taught].sort((a,b)=>a-b)));storeOK=true}catch(e){storeOK=false}}
@@ -482,7 +443,7 @@ document.addEventListener("change",e=>{
 });
 document.addEventListener("click",e=>{
   const id=e.target.id;
-  if(id==="pExport"){const blob=new Blob([JSON.stringify({format:PKEY,savedAt:new Date().toISOString(),taught:[...taught].sort((a,b)=>a-b)},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="Photoshop_第一堂_授課進度.json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+  if(id==="pExport"){const blob=new Blob([JSON.stringify({format:PKEY,savedAt:new Date().toISOString(),taught:[...taught].sort((a,b)=>a-b)},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="網頁基礎與前端入門_授課進度.json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
   if(id==="pImport") $("#pFile").click();
   if(id==="pReset"){ if(e.target.dataset.sure){taught.clear();saveTaught();markAll();$("#pMsg").textContent="已清除全部勾選。";} else {e.target.dataset.sure="1";e.target.textContent="再按一次確認清除";} }
 },true);
@@ -492,10 +453,12 @@ document.addEventListener("change",async e=>{
   catch(err){ markAll(); $("#pMsg").textContent="檔案格式不符，請選擇從這裡匯出的進度 JSON。"; }
 });
 
-function dlBox(list,head){
-  if(!list.length) return "";
-  return `<section class="dl"><h2>${esc(head)}</h2><div class="dl-grid">${list.map(d=>`<article class="dl-item"><img src="${d.thumb}" alt="" loading="lazy"><div class="dl-b"><b>${esc(d.title)}</b><p>${esc(d.desc)}</p><small>${esc(d.spec)}</small><a class="dl-btn" href="${encodeURI(d.file)}" download="${esc(d.name)}">下載檔案</a></div></article>`).join("")}</div></section>`;
+const host = u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return u}};
+function linkBox(list,head,note){
+  if(!list||!list.length) return "";
+  return `<section class="lk"><h2>${esc(head)}</h2><div class="lk-grid">${list.map(l=>`<a class="lk-a" href="${esc(l.u)}" target="_blank" rel="noopener noreferrer"><b>${esc(l.n)}<span>↗</span></b>${l.d?`<em>${esc(l.d)}</em>`:""}<small>${esc(host(l.u))}</small></a>`).join("")}</div>${note?`<p class="lk-n">${esc(note)}</p>`:""}</section>`;
 }
+function allLinks(){const seen=new Set(),out=[];ALL.forEach(it=>(it.links||[]).forEach(l=>{if(!seen.has(l.u)){seen.add(l.u);out.push(l)}}));return out}
 
 function renderHelp(it){
   const url=location.origin+location.pathname;
@@ -505,11 +468,10 @@ function renderHelp(it){
   <section class="hp">
     <h2>這個網頁做了什麼</h2>
     <ul class="hp-list">
-      <li><b>純教學網頁</b>：只有投影片圖片、文字與練習素材，放在 GitHub Pages，全程使用 HTTPS 加密連線。</li>
+      <li><b>純教學網頁</b>：只有投影片圖片和文字，放在 GitHub Pages，全程使用 HTTPS 加密連線。</li>
       <li><b>不用登入、不收資料</b>：沒有帳號、沒有表單，不會要求輸入任何個人資料。</li>
       <li><b>進度只存在你的電腦</b>：「已教過」勾選只存在這個瀏覽器裡，不會上傳到任何地方。</li>
-      <li><b>只連到兩個地方</b>：本網站（${esc(host)}），以及播放示範影片用的 YouTube 隱私加強模式（youtube-nocookie.com）。</li>
-      <li><b>下載檔都是圖片</b>：補充資料只有 JPG／PNG，沒有執行檔、安裝檔或壓縮檔。</li>
+      <li><b>參考網站另開新分頁</b>：點參考網站時，會在新分頁打開那個網站本身，本頁不會帶任何資料過去。</li>
     </ul>
   </section>
   <section class="hp">
@@ -517,7 +479,7 @@ function renderHelp(it){
     <ul class="hp-list">
       <li>網站很新，防毒廠商還沒幫它評等。網頁防護設定比較嚴格時，會先擋「未評等」的網站。</li>
       <li>github.io 是免費的公開空間，偶爾有人拿來放可疑網頁，所以有些防毒對整個網域比較保守。</li>
-      <li>學校或公司的網路防火牆，也可能擋 github.io 或 YouTube。</li>
+      <li>學校或公司的網路防火牆，也可能擋 github.io，或擋掉某些參考網站。</li>
     </ul>
   </section>
   <section class="hp">
@@ -528,7 +490,7 @@ function renderHelp(it){
       <li><b>看到警告頁時</b><span>先確認警告上寫的網址就是上面這個。瀏覽器的警告頁通常有「詳細資訊」或「仍要前往」，確認網址無誤後再繼續。</span></li>
       <li><b>把網站加入防毒的信任清單</b><span>打開防毒軟體，在「網頁防護」或「網路防護」的設定裡，找「信任的網站」「例外」「允許清單」或「白名單」，加入 <code>${esc(host)}</code>。各家防毒的名稱不同，找這幾個關鍵字就對了。</span></li>
       <li><b>換個環境試試</b><span>換另一個瀏覽器，或用手機網路（4G／5G）開。手機網路打得開、學校網路打不開，就是學校網路擋的，請告訴老師。</span></li>
-      <li><b>影片看不了</b><span>按影片下方的「在 YouTube 開啟」，直接到 YouTube 觀看。</span></li>
+      <li><b>參考網站打不開</b><span>那是外部網站本身的狀況（改版、搬家或擋海外連線），不影響這份講義，請告訴老師換一個範例。</span></li>
       <li><b>還是不行</b><span>把警告畫面截圖（要看得到防毒軟體名稱和網址）傳給老師。</span></li>
     </ol>
     <p class="hp-warn">只把這個網址加入信任清單就好，<b>不要為了開網頁而把整個防毒關掉</b>。</p>
@@ -540,7 +502,7 @@ function renderHelp(it){
       <li>Norton Safe Web：<code>safeweb.norton.com</code></li>
       <li>Google 安全瀏覽網站狀態查詢：<code>transparencyreport.google.com/safe-browsing/search</code></li>
     </ul>
-    <p>學校電腦教室若統一擋網址，請資訊組把 <code>${esc(host)}</code> 與 <code>youtube-nocookie.com</code> 加入允許清單。</p>
+    <p>學校電腦教室若統一擋網址，請資訊組把 <code>${esc(host)}</code> 加入允許清單。</p>
   </details>`;
   $("#copyUrl").onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(url);b.textContent="已複製";}catch(err){const r=document.createRange();r.selectNodeContents($("#siteUrl"));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="已選取，請按 Ctrl/Cmd+C";}setTimeout(()=>b.textContent="複製網址",2500);};
   $("#tbTitle").textContent="資安與防毒說明";
@@ -563,12 +525,12 @@ document.addEventListener("click",e=>{
   const a=e.target.closest("[data-copyall]"); if(a&&cur&&cur.g.copy){copyText(cur.g.copy.join("\n"),a,document.querySelector(".cp-list"));}
 });
 function renderDownloads(it){
-  const i=ALL.indexOf(it), prev=ALL[i-1];
-  view.innerHTML = `<div class="eyebrow">${esc(it.g.label)}</div><h1>補充資料下載</h1>
-    <div class="meta"><span>練習素材與作業範例・下載後在 Photoshop 開啟或置入</span></div>
-    ${[...new Set(DOWNLOADS.map(d=>d.group))].map(g=>dlBox(DOWNLOADS.filter(d=>d.group===g),g)).join("")}
-    <p class="note">如果按了沒有下載、只開啟圖片，可在圖片上按右鍵選「另存圖片」。</p>
-    <div class="pager"><button type="button" class="prev" ${prev?`data-id="${prev.id}"`:"disabled"}><small>← 上一個功能</small><b>${prev?esc(prev.t):""}</b></button><button type="button" class="next" disabled></button></div>`;
+  const i=ALL.indexOf(it), prev=ALL[i-1], next=ALL[i+1];
+  view.innerHTML = `<div class="eyebrow">${esc(it.g.label)}</div><h1>參考網站總表</h1>
+    <div class="meta"><span>課堂上提到的所有範例網站・點一下就會另開新分頁</span></div>
+    ${ALL.filter(x=>x.links&&x.links.length).map(x=>linkBox(x.links,`${x.g.label}｜${x.t}`)).join("")}
+    <p class="note">外部網站可能改版或搬家；連不到時請告訴老師。</p>
+    <div class="pager"><button type="button" class="prev" ${prev?`data-id="${prev.id}"`:"disabled"}><small>← 上一個主題</small><b>${prev?esc(prev.t):""}</b></button><button type="button" class="next" ${next?`data-id="${next.id}"`:"disabled"}><small>下一個主題 →</small><b>${next?esc(next.t):""}</b></button></div>`;
   view.querySelectorAll(".pager button[data-id]").forEach(b=>b.onclick=()=>go(b.dataset.id));
   $("#tbTitle").textContent=it.t;
 }
@@ -605,8 +567,8 @@ function renderTopic(it){
     <p class="hint">點投影片左右兩側、手機左右滑動，或按 ← → 鍵換頁；點中間放大</p>
     ${it.steps?`<section class="cp"><div class="cp-h"><h2>操作步驟</h2></div><ol class="st-list">${it.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>${it.note?`<p class="st-note"><b>注意</b>${esc(it.note)}</p>`:""}</section>`:""}
     ${it.g.copy?copyBox(it.g.copy):""}
-    ${dlBox(DOWNLOADS.filter(d=>d.pages.some(n=>it.p.includes(n))),"這個單元會用到的素材")}
-    <div class="pager"><button type="button" class="prev" ${prev?`data-id="${prev.id}"`:"disabled"}><small>← 上一個功能</small><b>${prev?esc(prev.t):""}</b></button><button type="button" class="next" ${next?`data-id="${next.id}"`:"disabled"}><small>下一個功能 →</small><b>${next?esc(next.t):""}</b></button></div>`;
+    ${linkBox(it.links,"參考網站：點一下另開新分頁看範例",it.linkNote)}
+    <div class="pager"><button type="button" class="prev" ${prev?`data-id="${prev.id}"`:"disabled"}><small>← 上一個主題</small><b>${prev?esc(prev.t):""}</b></button><button type="button" class="next" ${next?`data-id="${next.id}"`:"disabled"}><small>下一個主題 →</small><b>${next?esc(next.t):""}</b></button></div>`;
   view.querySelectorAll(".chip").forEach(c=>c.onclick=()=>showPage(+c.dataset.k));
   $("#sPrev").onclick=$("#bPrev").onclick=view.querySelector(".zl").onclick=()=>step(-1);
   $("#sNext").onclick=$("#bNext").onclick=view.querySelector(".zr").onclick=()=>step(1);
