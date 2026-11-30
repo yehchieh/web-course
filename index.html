@@ -218,6 +218,50 @@ figcaption .teach{font-size:12px}
 .lk-a small{font-family:var(--f-mono);font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lk-a em{font-style:normal;font-size:12px;color:var(--muted)}
 .lk-n{margin:10px 0 0;font-size:12px;color:var(--muted)}
+/* Gmail simulator */
+.sim{margin-top:24px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.sim-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.sim-h h2{font-size:16px;margin:0}
+.sim-ctl{display:flex;gap:12px;align-items:center}
+.sim-tip{margin:6px 0 12px;font-size:13px;color:var(--muted)}
+.sim-jobs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.sim-job{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 10px;font-size:13px;font-weight:600;display:flex;gap:8px;align-items:center;transition:background .2s,border-color .2s,color .2s}
+.sim-job b{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.sim-job.on{background:var(--fill);border-color:var(--fill);color:#fff}
+.sim-job.on b{color:#fff}
+.sim-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px}
+.sim-app{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;color:#1d1d1f;min-height:300px;display:flex;flex-direction:column}
+.sim-bar{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #e3e3e8;background:#f5f5f7}
+.sim-bar b{flex:1;font-size:14px}
+.sim-logo{width:24px;height:24px;border-radius:6px;background:#d93025;color:#fff;font-weight:700;display:grid;place-items:center;font-size:13px}
+.sim-btn{border:1px solid #d2d2d7;background:#fff;color:#0066cc;border-radius:999px;padding:4px 12px;font-size:13px;cursor:pointer}
+.sim-btn:hover{border-color:#0071e3}
+.sim-body{position:relative;flex:1}
+.sim-cnt{font-size:12px;color:#6e6e73;padding:8px 12px;border-bottom:1px solid #f0f0f2}
+.sim-mail{width:100%;display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;border:0;border-bottom:1px solid #f0f0f2;background:#f7f8fa;padding:10px 12px;font-size:13px;cursor:pointer;color:#5f6368}
+.sim-mail:hover{background:#eef4fd}
+.sim-mail.unread{background:#fff;color:#1d1d1f;font-weight:700}
+.sim-mail.fresh{animation:simIn .6s ease}
+@keyframes simIn{from{background:#e8f2fd}}
+.sim-mail .f,.sim-mail .s{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sim-mail .t{font-size:12px;font-weight:400;color:#6e6e73}
+.sim-inbox.dim{opacity:.45;pointer-events:none}
+.sim-load{display:flex;align-items:center;gap:10px;padding:10px 12px;font-size:13px;color:#0066cc;background:#e8f2fd}
+.sim-spin{width:14px;height:14px;border:2px solid #9cc7f5;border-top-color:#0071e3;border-radius:50%;animation:simSpin .8s linear infinite}
+@keyframes simSpin{to{transform:rotate(360deg)}}
+.sim-read{padding:14px 16px}
+.sim-read h4{font-size:17px;margin:12px 0 2px}
+.sim-from{font-size:12px;color:#6e6e73;margin:0 0 10px}
+.sim-read p{font-size:14px}
+.sim-side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.sim-panel{border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px 12px}
+.sim-panel h3{font-size:13px;margin:0 0 6px;color:var(--muted)}
+.sim-log{margin:0;padding-left:1.3em;font-size:13px;display:flex;flex-direction:column;gap:6px;max-height:190px;overflow-y:auto}
+.sim-log li b{display:inline-block;font-size:11px;border-radius:5px;padding:0 6px;margin-right:6px;background:var(--accent-soft);color:var(--accent)}
+.sim-log li.none{list-style:none;margin-left:-1.3em;color:var(--muted)}
+.sim-state{margin:0;font-family:var(--f-mono);font-size:11.5px;line-height:1.5;white-space:pre-wrap;word-break:break-all;max-height:200px;overflow-y:auto}
+@media (max-width:820px){.sim-grid{grid-template-columns:1fr}.sim-jobs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.sim-spin{animation:none}}
 /* Lightbox */
 .lb{position:fixed;inset:0;background:rgba(10,14,13,.92);display:flex;align-items:center;justify-content:center;z-index:50;padding:calc(env(safe-area-inset-top,0px) + 48px) 16px calc(env(safe-area-inset-bottom,0px) + 48px)}
 .lb img{max-width:100%;max-height:100%;border-radius:4px;background:#fff}
@@ -338,7 +382,7 @@ const GROUPS = [
  ]},
  {id:"g3", label:"03 前端是什麼？", sub:"課程 2-1", items:[
   {id:"fe-define", t:"前端的定義與四件事", p:[16,17]},
-  {id:"gmail", t:"例子：打開 Gmail", p:[18], links:[L("Gmail","https://mail.google.com/","打開後點信件、回收件匣，觀察畫面變化")]},
+  {id:"gmail", t:"例子：打開 Gmail（模擬器）", p:[18], sim:true, links:[L("Gmail","https://mail.google.com/","打開後點信件、回收件匣，觀察畫面變化")]},
   {id:"code", t:"前端程式碼：HTML、CSS、JavaScript", p:[19], links:[L("Google 搜尋","https://www.google.com.tw/","按 F12 打開 DevTools，看看搜尋按鈕的 HTML")]},
   {id:"render", t:"渲染的四個步驟", p:[20,21]},
   {id:"three", t:"前端要學的三大區塊", p:[22]},
@@ -579,6 +623,7 @@ function renderTopic(it){
   view.querySelectorAll(".pager button[data-id]").forEach(b=>b.onclick=()=>go(b.dataset.id));
   $("#tbTitle").textContent=it.t;
   showPage(pIdx);
+  if(it.sim) mountSim();
   warm(it);
 }
 function neighbor(d){ const i=ALL.indexOf(cur); let j=i+d; return ALL[j]||null; }
@@ -647,6 +692,97 @@ $("#home").onclick=()=>go(null);
 $("#home").onkeydown=e=>{if(e.key==="Enter")go(null)};
 $("#openSide").onclick=()=>side.classList.add("open");
 $("#closeSide").onclick=()=>side.classList.remove("open");
+// ===== Gmail 模擬器：示範前端的四件事 =====
+const SIM_JOBS=[["ui","呈現介面"],["input","接收操作"],["state","管理畫面狀態"],["api","和後端交換資料"]];
+const SIM_SEED=()=>[
+ {id:1,from:"課程助教",subj:"本週作業：網站類型觀察",body:"請挑選三個不同類型的網站，記錄它們的目的與 CTA。",time:"09:12",read:false},
+ {id:2,from:"Pinterest",subj:"你可能會喜歡的網頁設計靈感",body:"本週精選：極簡風格的購物網站首頁。",time:"昨天",read:false},
+ {id:3,from:"台灣文博會",subj:"展覽門票開賣通知",body:"早鳥票限時優惠中，歡迎購票參觀。",time:"11/27",read:true},
+ {id:4,from:"GitHub",subj:"Your Pages site was published",body:"Your site is live at yehchieh.github.io.",time:"11/25",read:true},
+];
+const SIM_NEW=[
+ {from:"老師",subj:"下堂課：DOM tree 預習",body:"請先看 2-2 的投影片，準備好問題。"},
+ {from:"Behance",subj:"新作品通知：UI 設計練習",body:"你追蹤的設計師發表了新作品。"},
+ {from:"同學",subj:"作業截圖分享",body:"我把找到的入口網站範例整理好了。"},
+];
+let sim=null;
+function simReset(){sim={mails:SIM_SEED(),view:"inbox",openId:null,loading:false,busy:false,slow:true,nextNew:0,log:[]};}
+function simState(){return {view:sim.view,openId:sim.openId,loading:sim.loading,unread:sim.mails.filter(m=>!m.read).length,mails:sim.mails.map(m=>({id:m.id,read:m.read}))}}
+function simHTML(){
+  return `<section class="sim" id="sim">
+  <div class="sim-h"><h2>Gmail 模擬器：前端正在做什麼？</h2>
+   <div class="sim-ctl"><label class="teach"><input type="checkbox" id="simSlow" ${sim.slow?"checked":""}><span>慢動作（上課講解用）</span></label><button type="button" class="cp-b" id="simReset">重設</button></div></div>
+  <p class="sim-tip">點信件、按「← 收件匣」或「↻ 重新整理」，右邊會依序亮起前端負責的工作。</p>
+  <div class="sim-jobs">${SIM_JOBS.map(([k,t],i)=>`<span class="sim-job" data-job="${k}"><b>0${i+1}</b>${t}</span>`).join("")}</div>
+  <div class="sim-grid">
+   <div class="sim-app" aria-label="模擬的 Gmail 畫面">
+    <div class="sim-bar"><span class="sim-logo">M</span><b>模擬信箱</b><button type="button" class="sim-btn" id="simRefresh" title="重新整理">↻ 重新整理</button></div>
+    <div class="sim-body" id="simBody"></div>
+   </div>
+   <div class="sim-side">
+    <div class="sim-panel"><h3>前端的工作紀錄</h3><ol class="sim-log" id="simLog"></ol></div>
+    <div class="sim-panel"><h3>畫面狀態 state</h3><pre class="sim-state" id="simState"></pre></div>
+   </div>
+  </div></section>`;
+}
+function simRender(){
+  const b=$("#simBody"); if(!b)return;
+  if(sim.loading){b.innerHTML=`<div class="sim-load"><span class="sim-spin"></span>向伺服器要資料中…（畫面沒有凍結）</div>`+simList(true);}
+  else if(sim.view==="mail"){const m=sim.mails.find(x=>x.id===sim.openId);
+    b.innerHTML=`<div class="sim-read"><button type="button" class="sim-btn" id="simBack">← 收件匣</button><h4>${esc(m.subj)}</h4><p class="sim-from">${esc(m.from)}・${esc(m.time)}</p><p>${esc(m.body)}</p></div>`;}
+  else b.innerHTML=simList(false);
+  $("#simState").textContent=JSON.stringify(simState(),null,1).replace(/\n\s+(?=[\]}])/g," ").replace(/\{\n\s+/g,"{ ").replace(/,\n\s+(?="(id|read)")/g,", ");
+  $("#simLog").innerHTML=sim.log.map(l=>`<li class="${l.k}"><b>${esc(l.job)}</b>${esc(l.t)}</li>`).join("")||`<li class="none">還沒有操作，先點一封信看看。</li>`;
+  const lg=$("#simLog"); lg.scrollTop=lg.scrollHeight;
+}
+function simList(dim){
+  const n=sim.mails.filter(m=>!m.read).length;
+  return `<div class="sim-inbox${dim?" dim":""}"><div class="sim-cnt">收件匣・${n} 封未讀</div>${sim.mails.map(m=>`<button type="button" class="sim-mail${m.read?"":" unread"}${m.fresh?" fresh":""}" data-mid="${m.id}"><span class="f">${esc(m.from)}</span><span class="s">${esc(m.subj)}</span><span class="t">${esc(m.time)}</span></button>`).join("")}</div>`;
+}
+const simWait=ms=>new Promise(r=>setTimeout(r,ms));
+function simLight(k){document.querySelectorAll(".sim-job").forEach(j=>j.classList.toggle("on",j.dataset.job===k));}
+async function simRun(steps){
+  if(sim.busy)return; sim.busy=true; sim.log=[]; simRender();
+  for(const s of steps){
+    if(!$("#sim")){sim.busy=false;return;}
+    simLight(s.k); sim.log.push({k:s.k,job:SIM_JOBS.find(j=>j[0]===s.k)[1],t:s.t}); if(s.do)await s.do(); simRender();
+    await simWait(s.wait||(sim.slow?1100:350));
+  }
+  simLight(null); sim.busy=false;
+}
+function simOpen(id){const m=sim.mails.find(x=>x.id===id); simRun([
+  {k:"input",t:`偵測到點擊：「${m.subj}」`},
+  {k:"state",t:`更新狀態：view = "mail"，openId = ${id}`,do:()=>{sim.view="mail";sim.openId=id;m.fresh=false}},
+  {k:"ui",t:"依照新的狀態重畫畫面，顯示信件內容"},
+]);}
+function simBack(){const m=sim.mails.find(x=>x.id===sim.openId); simRun([
+  {k:"input",t:"偵測到點擊：「← 收件匣」"},
+  {k:"state",t:`更新狀態：這封信 read = true，view = "inbox"`,do:()=>{if(m)m.read=true;sim.view="inbox";sim.openId=null}},
+  {k:"ui",t:"重畫收件匣，這封信從粗體變成一般字"},
+]);}
+function simRefresh(){simRun([
+  {k:"input",t:"偵測到點擊：「↻ 重新整理」"},
+  {k:"state",t:"更新狀態：loading = true，先顯示載入中",do:()=>{sim.loading=true;sim.view="inbox";sim.openId=null}},
+  {k:"api",t:"透過 API 向後端伺服器要最新的信件……",wait:sim.slow?1800:700},
+  {k:"api",t:"伺服器回傳資料：收到 1 封新信"},
+  {k:"state",t:"更新狀態：把新信加進信件清單，loading = false",do:()=>{const n=SIM_NEW[sim.nextNew%SIM_NEW.length];sim.nextNew++;const id=Math.max(...sim.mails.map(x=>x.id))+1;sim.mails.unshift({id,from:n.from,subj:n.subj,body:n.body,time:"剛剛",read:false,fresh:true});sim.loading=false}},
+  {k:"ui",t:"重畫收件匣，新信出現在最上面"},
+]);}
+function mountSim(){
+  if(!sim)simReset();
+  const at=view.querySelector(".lk")||view.querySelector(".pager"); at.insertAdjacentHTML("beforebegin",simHTML());
+  const root=$("#sim");
+  root.addEventListener("click",e=>{
+    if(sim.busy)return;
+    const mm=e.target.closest(".sim-mail"); if(mm&&!sim.loading){simOpen(+mm.dataset.mid);return;}
+    if(e.target.closest("#simBack")){simBack();return;}
+    if(e.target.closest("#simRefresh")&&!sim.loading){simRefresh();return;}
+    if(e.target.closest("#simReset")){const s=sim.slow;simReset();sim.slow=s;simLight(null);simRender();}
+  });
+  $("#simSlow").onchange=e=>{sim.slow=e.target.checked};
+  simRender();
+}
+
 buildNav();
 markAll();
 const h=(location.hash||"").slice(1);
