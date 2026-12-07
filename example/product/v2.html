@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>晨霧杯｜土日工房</title>
+<!-- 範例：產品網站 v2。在 v1 加上可拖曳旋轉的 3D 杯子模型（three.js）；載入失敗時會顯示原本的插圖。 -->
+<style>
+  /* ===== 顏色與字體 ===== */
+  :root{
+    --bg:#efede8;        /* 淺灰米色底 */
+    --card:#f7f6f2;      /* 卡片底色 */
+    --ink:#1f1d1a;       /* 主要文字 */
+    --muted:#6f6a62;     /* 次要文字 */
+    --line:#d9d5cc;      /* 分隔線 */
+    --accent:#b5532f;    /* 赤陶色重點（CTA 按鈕） */
+    --glaze:#e9e6df;     /* 杯子釉色，切換顏色時會改這個值 */
+    --sans:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+    --serif:"Songti TC","Noto Serif TC",Georgia,serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7}
+  a{color:inherit}
+  button{font:inherit;color:inherit;cursor:pointer}
+
+  /* ===== 公告列：會一直往左跑的跑馬燈（參考 Husk） ===== */
+  .notice{background:var(--ink);color:#f7f6f2;font-size:12px;letter-spacing:.08em;overflow:hidden;white-space:nowrap}
+  .notice div{display:inline-block;padding:8px 0;animation:marquee 26s linear infinite}
+  .notice span{margin:0 40px}
+  @keyframes marquee{to{transform:translateX(-50%)}}
+
+  /* ===== Header：左選單、中間 Logo、右購物車（參考 Abel） ===== */
+  header{position:sticky;top:0;z-index:10;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:16px 32px;background:var(--bg);border-bottom:1px solid var(--line);font-size:13px;letter-spacing:.1em}
+  header nav{display:flex;gap:22px}
+  header nav:last-child{justify-content:flex-end}
+  header a{text-decoration:none}
+  .logo{font-family:var(--serif);font-size:26px;letter-spacing:.2em}
+
+  /* ===== 主視覺：滿版大圖，標題放左下角（參考 Abel） ===== */
+  .hero{position:relative;min-height:78vh;display:flex;align-items:flex-end;padding:48px 32px;color:#fff;
+    background:radial-gradient(120% 90% at 70% 30%,#c9c2b4 0%,#8d8576 55%,#4a453d 100%)}
+  .hero .steam{position:absolute;right:16%;top:16%;width:min(34vw,420px);opacity:.9}
+  .hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(32px,4.4vw,60px);line-height:1.3;margin:0 0 14px;letter-spacing:.06em}
+  .hero p{margin:0 0 22px;max-width:30em;opacity:.9}
+  .link-cta{display:inline-block;color:#fff;text-decoration:none;border-bottom:1px solid #fff;padding-bottom:4px;letter-spacing:.12em;font-size:14px}
+
+  /* ===== 商品展示：杯子置中、下面切換顏色（參考 Stereoscope Coffee） ===== */
+  .show{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;max-width:1160px;margin:0 auto;padding:96px 32px}
+  .stage{background:#dcd9d2;border-radius:6px;aspect-ratio:1/1;display:grid;place-items:center;position:relative}
+  .stage svg{width:58%}
+  .stage small{position:absolute;left:18px;bottom:14px;font-size:12px;color:var(--muted);letter-spacing:.1em;pointer-events:none}
+  /* ===== 3D 檢視：可拖曳旋轉、縮放（參考 Stereoscope Coffee） ===== */
+  .stage canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:6px;cursor:grab;touch-action:none;opacity:0;transition:opacity .6s}
+  .stage canvas:active{cursor:grabbing}
+  .stage.is-3d canvas{opacity:1}
+  .stage.is-3d > svg{display:none}
+  .stage .hint{position:absolute;left:50%;top:18px;transform:translateX(-50%);font-size:12px;letter-spacing:.12em;color:var(--muted);background:rgba(247,246,242,.8);padding:5px 12px;border-radius:999px;pointer-events:none;transition:opacity .5s;white-space:nowrap}
+  .stage .hint.hide{opacity:0}
+  .stage:not(.is-3d) .hint,.stage:not(.is-3d) .views{display:none}
+  .views{position:absolute;right:14px;bottom:12px;display:flex;gap:6px}
+  .views button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 11px;font-size:12px;color:var(--muted)}
+  .views button:hover{color:var(--ink);border-color:var(--ink)}
+  .buy h2{font-family:var(--serif);font-weight:500;font-size:34px;margin:0;letter-spacing:.06em}
+  .buy .en{font-size:12px;letter-spacing:.3em;color:var(--muted)}
+  .price{font-size:24px;margin:18px 0 6px}
+  .buy p{color:var(--muted);margin:0 0 24px}
+  .label{font-size:13px;color:var(--muted);margin-bottom:8px}
+  .pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+  .pill{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-size:14px}
+  .pill i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+  .pill[aria-pressed="true"]{border-color:var(--ink);background:#fff}
+  .qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;width:max-content;margin-bottom:22px;background:var(--card)}
+  .qty button{border:0;background:none;width:40px;height:40px;font-size:18px}
+  .qty output{min-width:28px;text-align:center}
+  .add{width:100%;border:0;border-radius:999px;background:var(--accent);color:#fff;padding:15px;font-size:16px;letter-spacing:.1em}
+  .add:hover{filter:brightness(1.07)}
+  .ship{font-size:13px;color:var(--muted);margin-top:12px}
+
+  /* ===== 三個特色 ===== */
+  .feat{max-width:1160px;margin:0 auto;padding:0 32px 96px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .feat div{background:var(--card);border-radius:6px;padding:28px}
+  .feat b{display:block;font-size:12px;letter-spacing:.2em;color:var(--accent);margin-bottom:8px}
+  .feat h3{font-family:var(--serif);font-weight:500;font-size:22px;margin:0 0 8px}
+  .feat p{margin:0;color:var(--muted);font-size:15px}
+
+  /* ===== 規格表 ===== */
+  .spec{max-width:1160px;margin:0 auto;padding:0 32px 96px}
+  .spec h2{font-size:13px;letter-spacing:.2em;font-weight:500;border-top:1px solid var(--ink);padding-top:12px;margin:0 0 8px}
+  .spec dl{display:grid;grid-template-columns:160px 1fr;margin:0}
+  .spec dt,.spec dd{margin:0;padding:14px 0;border-bottom:1px solid var(--line)}
+  .spec dt{color:var(--muted)}
+
+  footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:28px 32px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+
+  /* ===== 手機版 ===== */
+  @media (max-width:760px){
+    header{padding:12px 16px;font-size:12px}
+    header nav{gap:12px}
+    .logo{font-size:20px;letter-spacing:.12em}
+    .hide-m{display:none}
+    .hero{min-height:64vh;padding:32px 18px}
+    .hero .steam{right:8%;top:10%;width:48vw}
+    .show{grid-template-columns:1fr;gap:28px;padding:56px 18px}
+    .feat{grid-template-columns:1fr;padding:0 18px 56px}
+    .spec{padding:0 18px 56px}.spec dl{grid-template-columns:110px 1fr}
+    footer{padding:22px 18px}
+    .stage small{bottom:auto;top:52px;left:50%;transform:translateX(-50%);white-space:nowrap}
+  }
+  @media (prefers-reduced-motion:reduce){.notice div{animation:none}}
+</style>
+</head>
+<body>
+
+<!-- 公告列：同一段文字放兩次，跑馬燈才能無縫接起來 -->
+<div class="notice" aria-label="公告"><div>
+  <span>全館滿 NT$1,500 免運</span><span>每週三、六出貨</span><span>每一只杯子都是手拉坯，形狀略有不同</span>
+  <span>全館滿 NT$1,500 免運</span><span>每週三、六出貨</span><span>每一只杯子都是手拉坯，形狀略有不同</span>
+</div></div>
+
+<header>
+  <nav><a href="#show">商品</a><a href="#feat" class="hide-m">關於工房</a></nav>
+  <div class="logo">土日工房</div>
+  <nav><a href="#" class="hide-m">搜尋</a><a href="#buy">購物車（<span id="cartN">0</span>）</a></nav>
+</header>
+
+<section class="hero">
+  <!-- 先用簡單的杯子插圖代替商品照片 -->
+  <svg class="steam" viewBox="0 0 200 200" aria-hidden="true">
+    <path d="M78 40c-8 10 8 18 0 30M100 30c-8 12 8 20 0 34M122 40c-8 10 8 18 0 30" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="4" stroke-linecap="round"/>
+    <path d="M48 82h104l-8 76c-1 10-9 18-19 18H75c-10 0-18-8-19-18z" fill="#e9e6df"/>
+    <path d="M150 98c22 0 26 34 0 36" fill="none" stroke="#e9e6df" stroke-width="10" stroke-linecap="round"/>
+  </svg>
+  <div>
+    <h1>晨霧杯<br>每天早上的第一杯</h1>
+    <p>手拉坯成形、霧面釉色，握在手裡剛剛好的 280ml。</p>
+    <a class="link-cta" href="#buy">立即購買 →</a>
+  </div>
+</section>
+
+<section class="show" id="show">
+  <!-- 商品 3D 檢視：預設用程式畫出的杯子模型；之後有實體掃描的 .glb 檔，就在釉色按鈕加 data-model="檔名.glb" -->
+  <div class="stage" id="stage">
+    <canvas id="cup3d" aria-label="晨霧杯 3D 模型，可拖曳旋轉"></canvas>
+    <div class="hint" id="hint">拖曳旋轉・滾輪或雙指縮放</div>
+    <div class="views" aria-label="切換角度">
+      <button type="button" data-view="front">正面</button>
+      <button type="button" data-view="side">側面</button>
+      <button type="button" data-view="top">俯視</button>
+    </div>
+    <svg viewBox="0 0 200 200" aria-label="晨霧杯插圖">
+      <ellipse cx="100" cy="182" rx="62" ry="7" fill="rgba(0,0,0,.12)"/>
+      <path d="M48 62h104l-8 96c-1 10-9 18-19 18H75c-10 0-18-8-19-18z" fill="var(--glaze)" stroke="rgba(0,0,0,.08)"/>
+      <path d="M150 84c26 0 30 42 0 44" fill="none" stroke="var(--glaze)" stroke-width="11" stroke-linecap="round"/>
+      <ellipse cx="100" cy="62" rx="52" ry="7" fill="rgba(0,0,0,.08)"/>
+    </svg>
+    <small>3D 示意模型・實際以實品為準</small>
+  </div>
+  <div class="buy" id="buy">
+    <div class="en">MORNING MIST CUP</div>
+    <h2>晨霧杯</h2>
+    <div class="price">NT$880</div>
+    <p>每天早上的咖啡、熱茶都適合。杯緣薄、口感順，霧面釉摸起來像細砂。</p>
+    <div class="label">釉色：<span id="glazeName">霧白</span></div>
+    <div class="pills" id="pills">
+      <button class="pill" type="button" data-c="#e9e6df" data-n="霧白" aria-pressed="true"><i style="background:#e9e6df"></i>霧白</button>
+      <button class="pill" type="button" data-c="#9aa8a6" data-n="青灰" aria-pressed="false"><i style="background:#9aa8a6"></i>青灰</button>
+      <button class="pill" type="button" data-c="#b5532f" data-n="赤陶" aria-pressed="false"><i style="background:#b5532f"></i>赤陶</button>
+    </div>
+    <div class="label">數量</div>
+    <div class="qty"><button type="button" id="minus" aria-label="減少">−</button><output id="q">1</output><button type="button" id="plus" aria-label="增加">＋</button></div>
+    <button class="add" type="button" id="add">加入購物車</button>
+    <div class="ship">現貨約 3 個工作天內出貨・滿 NT$1,500 免運</div>
+  </div>
+</section>
+
+<section class="feat" id="feat">
+  <div><b>01</b><h3>手拉坯成形</h3><p>每一只都在轆轤上拉出來，杯身留著淡淡的指痕。</p></div>
+  <div><b>02</b><h3>霧面釉色</h3><p>低光澤的釉面，不反光、不易留指紋，有三種顏色。</p></div>
+  <div><b>03</b><h3>剛好的 280ml</h3><p>一杯手沖咖啡的量，杯身直徑 8cm，好握也好洗。</p></div>
+</section>
+
+<section class="spec">
+  <h2>商品規格 SPEC</h2>
+  <dl>
+    <dt>尺寸</dt><dd>口徑 8cm・高 9cm</dd>
+    <dt>容量</dt><dd>約 280ml</dd>
+    <dt>材質</dt><dd>陶土・無鉛釉</dd>
+    <dt>使用</dt><dd>可用洗碗機、微波爐；避免急冷急熱</dd>
+  </dl>
+</section>
+
+<footer><span>© 2026 土日工房</span><span>hello@example.com</span></footer>
+
+<script>
+  // 切換釉色：改 CSS 變數 --glaze，杯子插圖就會換顏色
+  const pills=document.querySelectorAll('.pill');
+  pills.forEach(p=>p.onclick=()=>{
+    pills.forEach(x=>x.setAttribute('aria-pressed','false'));
+    p.setAttribute('aria-pressed','true');
+    document.documentElement.style.setProperty('--glaze',p.dataset.c);
+    document.getElementById('glazeName').textContent=p.dataset.n;
+  });
+  // 數量加減，最少 1 個
+  let q=1;const out=document.getElementById('q');
+  document.getElementById('minus').onclick=()=>{q=Math.max(1,q-1);out.textContent=q};
+  document.getElementById('plus').onclick=()=>{q=Math.min(9,q+1);out.textContent=q};
+  // 加入購物車：右上角的數字增加（示範用，沒有真的結帳）
+  let cart=0;
+  document.getElementById('add').onclick=e=>{cart+=q;document.getElementById('cartN').textContent=cart;e.target.textContent='已加入 ✓';setTimeout(()=>e.target.textContent='加入購物車',1500)};
+</script>
+
+<!-- 3D 檢視需要的 three.js（從 CDN 載入；載入失敗時會自動顯示原本的插圖） -->
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+  import * as THREE from 'three';
+  import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+
+  const stage=document.getElementById('stage');
+  const canvas=document.getElementById('cup3d');
+  const hint=document.getElementById('hint');
+
+  // ---- 場景、相機、燈光 ----
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.shadowMap.enabled=true;
+  renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(30,1,0.1,200);
+
+  scene.add(new THREE.HemisphereLight(0xffffff,0xb9b2a6,1.6));
+  const key=new THREE.DirectionalLight(0xffffff,2.2);
+  key.position.set(8,14,10);key.castShadow=true;
+  key.shadow.mapSize.set(1024,1024);key.shadow.radius=6;
+  Object.assign(key.shadow.camera,{left:-10,right:10,top:10,bottom:-10});
+  scene.add(key);
+  const rim=new THREE.DirectionalLight(0xfff1e0,0.8);rim.position.set(-10,6,-8);scene.add(rim);
+
+  // 地面只顯示陰影
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.ShadowMaterial({opacity:.16}));
+  ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+
+  // ---- 用程式畫出晨霧杯（口徑 8cm、高 9cm）----
+  const glaze=new THREE.MeshStandardMaterial({color:'#e9e6df',roughness:.82,metalness:0,side:THREE.DoubleSide});
+  const clay=new THREE.MeshStandardMaterial({color:'#b89b80',roughness:1});   // 杯底露胎
+  function makeCup(){
+    const g=new THREE.Group();
+    const H=9,pts=[];
+    // 外壁：從杯底往上，加一點手拉坯的轉痕
+    pts.push(new THREE.Vector2(0.001,0.35),new THREE.Vector2(3.0,0.35),new THREE.Vector2(3.35,0.5));
+    for(let i=0;i<=40;i++){
+      const t=i/40,y=0.5+t*(H-0.6);
+      const r=3.35+0.65*Math.pow(t,.8)+0.018*Math.sin(y*3.6);
+      pts.push(new THREE.Vector2(r,y));
+    }
+    // 圓潤的杯緣
+    pts.push(new THREE.Vector2(3.98,H),new THREE.Vector2(3.88,H+0.06),new THREE.Vector2(3.78,H-0.05));
+    // 內壁往下到內底
+    for(let i=0;i<=20;i++){const t=i/20;pts.push(new THREE.Vector2(3.78-0.5*Math.pow(t,1.2),H-0.1-t*(H-1.3)));}
+    pts.push(new THREE.Vector2(2.6,0.95),new THREE.Vector2(0.001,0.9));
+    const body=new THREE.Mesh(new THREE.LatheGeometry(pts,96),glaze);
+    body.castShadow=true;g.add(body);
+
+    // 露胎的圈足
+    const foot=new THREE.Mesh(new THREE.CylinderGeometry(3.3,3.05,0.42,96),clay);
+    foot.position.y=0.21;foot.castShadow=true;g.add(foot);
+
+    // 把手：沿曲線做成扁帶狀
+    const curve=new THREE.CatmullRomCurve3([
+      new THREE.Vector3(3.7,7.4,0),new THREE.Vector3(5.3,7.5,0),new THREE.Vector3(6.3,6.0,0),
+      new THREE.Vector3(6.0,4.0,0),new THREE.Vector3(4.9,2.9,0),new THREE.Vector3(3.6,2.8,0)]);
+    const hg=new THREE.TubeGeometry(curve,64,0.34,16,false);hg.scale(1,1,1.7);
+    const handle=new THREE.Mesh(hg,glaze);handle.castShadow=true;g.add(handle);
+    return g;
+  }
+  let model=makeCup();
+  const proc=model;
+  scene.add(model);
+
+  // ---- 旋轉控制 ----
+  const target=new THREE.Vector3(0.8,4.6,0);
+  const controls=new OrbitControls(camera,canvas);
+  controls.target.copy(target);
+  controls.enableDamping=true;controls.dampingFactor=.08;
+  controls.enablePan=false;
+  controls.minDistance=16;controls.maxDistance=42;
+  controls.maxPolarAngle=Math.PI*0.52;              // 不讓鏡頭鑽到地板下
+  controls.autoRotate=true;controls.autoRotateSpeed=1.4;
+  const VIEWS={front:[0,6,30],side:[30,6,0],top:[0.01,32,0.01]};
+  camera.position.set(14,10,24);
+
+  // 使用者一動手就停止自動旋轉，放著 4 秒後再慢慢轉
+  let idle;
+  controls.addEventListener('start',()=>{controls.autoRotate=false;clearTimeout(idle);hint.classList.add('hide')});
+  controls.addEventListener('end',()=>{idle=setTimeout(()=>controls.autoRotate=true,4000)});
+
+  // 角度按鈕：平滑移動到指定視角
+  let tween=null;
+  document.querySelectorAll('.views button').forEach(b=>b.onclick=()=>{
+    const to=new THREE.Vector3(...VIEWS[b.dataset.view]).add(new THREE.Vector3(target.x,0,0));
+    tween={from:camera.position.clone(),to,t:0};
+    controls.autoRotate=false;clearTimeout(idle);hint.classList.add('hide');
+    idle=setTimeout(()=>controls.autoRotate=true,6000);
+  });
+
+  // ---- 尺寸自適應 ----
+  function resize(){
+    const w=stage.clientWidth,h=stage.clientHeight;
+    renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(stage);resize();
+
+  renderer.setAnimationLoop(()=>{
+    if(tween){
+      tween.t=Math.min(1,tween.t+0.035);
+      const e=1-Math.pow(1-tween.t,3);
+      camera.position.lerpVectors(tween.from,tween.to,e);
+      if(tween.t>=1)tween=null;
+    }
+    controls.update();
+    renderer.render(scene,camera);
+  });
+  stage.classList.add('is-3d');
+
+  // ---- 切換釉色：改模型顏色；有 data-model 就換成實體掃描的 .glb ----
+  const cache={};
+  async function loadGLB(url){
+    if(cache[url])return cache[url];
+    const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');
+    const gltf=await new GLTFLoader().loadAsync(url);
+    const m=gltf.scene;
+    // 把掃描模型縮放到跟示意杯一樣高、放到地面中央
+    const box=new THREE.Box3().setFromObject(m),size=box.getSize(new THREE.Vector3());
+    const s=9/size.y;m.scale.setScalar(s);
+    box.setFromObject(m);const c=box.getCenter(new THREE.Vector3());
+    m.position.x-=c.x;m.position.z-=c.z;m.position.y-=box.min.y;
+    m.traverse(o=>{if(o.isMesh)o.castShadow=true});
+    return cache[url]=m;
+  }
+  function swap(m){if(m!==model){scene.remove(model);model=m;scene.add(m)}}
+  document.querySelectorAll('.pill').forEach(p=>p.addEventListener('click',async()=>{
+    if(p.dataset.model){
+      try{swap(await loadGLB(p.dataset.model))}catch(err){console.warn('模型載入失敗，改用示意模型',err);swap(proc)}
+    }else swap(proc);
+    glaze.color.set(p.dataset.c);
+  }));
+</script>
+</body>
+</html>

@@ -505,18 +505,19 @@ const GROUPS2 = [
 // ===== 期末作業專區：接在課程內容後面 =====
 (()=>{
   const OFF=PAGE_TITLES.length;
-  PAGE_TITLES.push(...PAGE_TITLES2,"示範 2：土日工房產品頁的 UI 初版","示範 2：產品頁第一版 v1");
+  PAGE_TITLES.push(...PAGE_TITLES2,"示範 2：土日工房產品頁的 UI 初版","示範 2：產品頁第一版 v1","示範 2：產品頁 v2（3D 旋轉）");
   const groups=GROUPS2.filter(g=>g.id!=="info");
   groups.forEach(g=>{if(g.id==="start"){g.label="作業說明";g.sub="七個步驟總覽"}g.id="f"+g.id;g.zone="final";g.items.forEach(it=>{it.id="f-"+it.id;it.p=it.p.map(n=>n+OFF)})});
   groups.push({id:"fshow",zone:"final",label:"示範作品",sub:"兩個完整示範",items:[
     {id:"f-portfolio",t:"示範 1：林小晴作品集",p:[12,15,19].map(n=>n+OFF),links:[FX_UI,FX_V1,FX_V2,...FREFS],linkNote:"UI 初版 → v1 → v2 依序打開，看作品怎麼一步步長出來。"},
-    {id:"f-product",t:"示範 2：土日工房產品頁",p:[OFF+24,OFF+25],links:[
+    {id:"f-product",t:"示範 2：土日工房產品頁",p:[OFF+24,OFF+25,OFF+26],links:[
       L("範例：UI 初版","example/product/ui-draft.html","晨霧杯產品頁，標註參考來源 A–C"),
       L("範例：第一版 v1","example/product/v1.html","可切換釉色、加減數量、加入購物車"),
+      L("範例：3D 旋轉 v2","example/product/v2.html","杯子可拖曳旋轉、縮放，切換正面／側面／俯視，換釉色模型跟著變"),
       L("A・Abel","https://abelfragrance.com/","置中 Logo；滿版大圖，標題放左下角"),
       L("B・Stereoscope Coffee","https://www.stereoscopecoffee.com/","商品放在淺灰底中間，圓角按鈕切換選項"),
       L("C・Husk","https://madebyhusk.com/","最上面一條深色公告列")],
-     steps:["網站類型：產品網站，賣手作陶杯「晨霧杯」","參考三個電商網站，各參考一部分","UI 初版標註 A、B、C 和自己設計的部分","第一版 v1 已能切換釉色、加入購物車；還沒有加動態"]},
+     steps:["網站類型：產品網站，賣手作陶杯「晨霧杯」","參考三個電商網站，各參考一部分","UI 初版標註 A、B、C 和自己設計的部分","第一版 v1 已能切換釉色、加入購物車","v2 把商品圖換成可旋轉的 3D 杯子（three.js），之後可換成實體掃描的 .glb 模型"]},
   ]});
   const at=GROUPS.findIndex(g=>g.id==="info");
   GROUPS.splice(at,0,...groups);
