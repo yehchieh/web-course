@@ -220,6 +220,17 @@ figcaption .teach{font-size:12px}
 .lk-n{margin:10px 0 0;font-size:12px;color:var(--muted)}
 .cp-list:has(li:only-child){grid-template-columns:1fr}
 .cp-list:has(li:only-child) .cp-t{font-weight:500;font-size:15px}
+/* Final-project zone */
+.zone-h{margin:22px 4px 4px;padding:10px 12px;border-radius:9px;background:#3a2a14;border:1px solid #6b4a1e;color:#ffb35c;font-size:13px;font-weight:700;letter-spacing:.06em;display:flex;justify-content:space-between;align-items:baseline}
+.zone-h small{font-weight:400;color:#d9a46a;font-size:11px}
+.grp.fz .grp-h b{color:#ffb35c}
+.zone-banner{margin-top:48px;padding:18px 22px;border-radius:14px;background:#fff6eb;border:1px solid #f2cfa3;display:flex;flex-direction:column;gap:4px}
+.zone-banner b{font-size:20px;color:#b25000}
+.zone-banner span{font-size:14px;color:#6e6e73}
+.sec.fz .sec-h{border-bottom-color:#f2cfa3}
+.sec.fz .sec-h h2{color:#b25000}
+.zone-badge{display:inline-block;background:#fff6eb;color:#b25000;border:1px solid #f2cfa3;border-radius:999px;padding:1px 10px;font-size:12px;font-family:var(--f-body);letter-spacing:0;text-transform:none;margin-right:8px;vertical-align:1px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .zone-banner{background:#33230c;border-color:#6b4a1e}:root:not([data-theme="light"]) .zone-banner b,:root:not([data-theme="light"]) .sec.fz .sec-h h2{color:#ff9f0a}:root:not([data-theme="light"]) .zone-badge{background:#33230c;color:#ff9f0a;border-color:#6b4a1e}}
 /* Gmail simulator */
 .sim{margin-top:24px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
 .sim-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
@@ -315,7 +326,7 @@ const PAGE_TITLES = [
 "個人網站","網站架構：一個網頁的基本區塊","網站架構：麵包屑 Bread Crumbs","網站架構：五種常見的選單類型","網站結構：頁面之間怎麼串起來",
 "Part 2 前端是什麼？","前端是在使用者裝置上執行的程式","例子：打開 Gmail","每塊畫面背後，都有對應的程式碼","渲染：程式碼變成畫面的四個步驟",
 "為什麼網站常常「先看到、晚一點才能點」？","前端要學的三大區塊","① 視覺層：用「元件」來思考網頁","② 邏輯層：JavaScript 的三件事","③ 透視鏡：DevTools",
-"2-1 重點回顧","Part 3 瀏覽器眼中的網頁，是一棵樹","網頁就是一棵 DOM tree","DOM tree 的兩個關鍵性質","例 1：深色模式（樣式往下傳）",
+"2-1 重點回顧","Part 3 瀏覽器眼中的網頁，是一棵樹","網頁就是一棵 DOM tree","DOM tree 範例：一段 HTML 變成一棵樹","DOM tree 的兩個關鍵性質","例 1：深色模式（樣式往下傳）",
 "例 2：商品列表的排版（排版也往下傳）","2-2 重點回顧",
 "Part 4 回家作業：規劃你的第一個網站","回家作業公告：五個步驟","步驟 1：決定網站類型","步驟 2：尋找範例，越多越好","步驟 3：畫網頁架構圖",
 "步驟 4：畫 UI 模擬圖","步驟 5：交給 GPT 或 Claude 生成 HTML","繳交內容與檢查清單"];
@@ -397,25 +408,119 @@ const GROUPS = [
  ]},
  {id:"g4", label:"04 網頁是一棵樹", sub:"課程 2-2・DOM tree", items:[
   {id:"dom", t:"DOM tree 與節點", p:[27,28]},
-  {id:"rules", t:"父子節點的兩個性質", p:[29]},
-  {id:"darkmode", t:"例 1：深色模式", p:[30]},
-  {id:"container", t:"例 2：容器與排版", p:[31]},
-  {id:"recap2", t:"2-2 重點回顧", p:[32]},
+  {id:"domexample", t:"DOM tree 架構圖範例", p:[29]},
+  {id:"rules", t:"父子節點的兩個性質", p:[30]},
+  {id:"darkmode", t:"例 1：深色模式", p:[31]},
+  {id:"container", t:"例 2：容器與排版", p:[32]},
+  {id:"recap2", t:"2-2 重點回顧", p:[33]},
  ]},
  {id:"hw", label:"回家作業", sub:"規劃你的第一個網站", items:[
-  {id:"hwbrief", t:"作業公告：五個步驟", p:[33,34], steps:["決定網站類型：想清楚目的、賣點和 CTA","尋找範例：同類型網站，至少 5 個，越多越好","畫網頁架構圖：網站有哪些頁面、怎麼串起來","畫 UI 模擬圖：每一頁的版面長什麼樣","把架構圖和模擬圖交給 GPT 或 Claude 生成 HTML"], note:"AI 是最後一步。前面想得越清楚，AI 生成的網頁越接近你要的樣子。"},
-  {id:"hw1", t:"步驟 1：決定網站類型", p:[35], steps:["從企業、購物、活動、入口、個人五種類型選一種","寫下網站的目的是什麼","寫下賣點是什麼","寫下 CTA 是什麼（希望使用者做的那個動作）"]},
-  {id:"hw2", t:"步驟 2：尋找範例", p:[36], copy:["網站名稱｜網址｜網站類型｜CTA 是什麼｜我喜歡的地方"], steps:["找至少 5 個同類型的網站，越多越好","每個網站記錄：名稱、網址、類型、CTA、喜歡的地方","觀察選單放哪裡、用哪種選單","觀察首頁分成幾個區塊、CTA 放在哪裡","把瀏覽器視窗縮窄，看看手機版長怎樣"], note:"不知道從哪裡找，可以先逛「資源與說明 > 參考網站總表」裡的網站。"},
-  {id:"hw3", t:"步驟 3：畫網頁架構圖", p:[37], steps:["列出網站總共有哪些頁面","畫出頁面之間的上下層關係（誰在誰底下）","決定主選單要放哪幾個項目","標出 CTA 會帶使用者到哪一頁"], note:"紙筆手繪就可以，也可以用 Illustrator、Figma 或 Whiteboard 工具畫。"},
-  {id:"hw4", t:"步驟 4：畫 UI 模擬圖", p:[38], steps:["先畫線框圖：只用灰色方塊排出 Header、主視覺、內容、Footer","加上文字與按鈕：寫上標題、選單項目，標出 CTA 按鈕","完成 UI 模擬圖：加上配色、字體和示意圖片"], note:"至少畫首頁；有餘力再畫一個內頁。"},
-  {id:"hw5", t:"步驟 5：交給 AI 生成 HTML", p:[39], copy:["我要做一個【網站類型】網站，目的是【網站目的】，主要 CTA 是【CTA】。\n附上我的網頁架構圖和首頁 UI 模擬圖。\n請依照模擬圖的版面，做成一個 HTML 檔：\n1. 區塊照圖上的 Header、主視覺、內容、Footer 排列\n2. 手機和電腦都能正常瀏覽（RWD）\n3. 圖片先用灰色色塊代替\n4. 程式碼加上中文註解"], steps:["打開 GPT 或 Claude，上傳網頁架構圖和 UI 模擬圖","複製下方提示詞，把【】裡的內容換成自己的","生成後把 HTML 存檔，用瀏覽器打開","哪裡跟模擬圖不一樣，就繼續跟 AI 說要怎麼改"]},
-  {id:"hwsubmit", t:"繳交內容與檢查清單", p:[40], steps:["步驟 1：網站類型、目的、賣點、CTA","步驟 2：範例網站紀錄表（至少 5 個）","步驟 3：網頁架構圖","步驟 4：首頁 UI 模擬圖","步驟 5：AI 生成的 HTML 檔，以及瀏覽器打開的截圖"], note:"繳交方式與期限依課堂公告。"},
+  {id:"hwbrief", t:"作業公告：五個步驟", p:[34,35], steps:["決定網站類型：想清楚目的、賣點和 CTA","尋找範例：同類型網站，至少 5 個，越多越好","畫網頁架構圖：網站有哪些頁面、怎麼串起來","畫 UI 模擬圖：每一頁的版面長什麼樣","把架構圖和模擬圖交給 GPT 或 Claude 生成 HTML"], note:"AI 是最後一步。前面想得越清楚，AI 生成的網頁越接近你要的樣子。"},
+  {id:"hw1", t:"步驟 1：決定網站類型", p:[36], steps:["從企業、購物、活動、入口、個人五種類型選一種","寫下網站的目的是什麼","寫下賣點是什麼","寫下 CTA 是什麼（希望使用者做的那個動作）"]},
+  {id:"hw2", t:"步驟 2：尋找範例", p:[37], copy:["網站名稱｜網址｜網站類型｜CTA 是什麼｜我喜歡的地方"], steps:["找至少 5 個同類型的網站，越多越好","每個網站記錄：名稱、網址、類型、CTA、喜歡的地方","觀察選單放哪裡、用哪種選單","觀察首頁分成幾個區塊、CTA 放在哪裡","把瀏覽器視窗縮窄，看看手機版長怎樣"], note:"不知道從哪裡找，可以先逛「資源與說明 > 參考網站總表」裡的網站。"},
+  {id:"hw3", t:"步驟 3：畫網頁架構圖", p:[38], steps:["列出網站總共有哪些頁面","畫出頁面之間的上下層關係（誰在誰底下）","決定主選單要放哪幾個項目","標出 CTA 會帶使用者到哪一頁"], note:"紙筆手繪就可以，也可以用 Illustrator、Figma 或 Whiteboard 工具畫。"},
+  {id:"hw4", t:"步驟 4：畫 UI 模擬圖", p:[39], steps:["先畫線框圖：只用灰色方塊排出 Header、主視覺、內容、Footer","加上文字與按鈕：寫上標題、選單項目，標出 CTA 按鈕","完成 UI 模擬圖：加上配色、字體和示意圖片"], note:"至少畫首頁；有餘力再畫一個內頁。"},
+  {id:"hw5", t:"步驟 5：交給 AI 生成 HTML", p:[40], copy:["我要做一個【網站類型】網站，目的是【網站目的】，主要 CTA 是【CTA】。\n附上我的網頁架構圖和首頁 UI 模擬圖。\n請依照模擬圖的版面，做成一個 HTML 檔：\n1. 區塊照圖上的 Header、主視覺、內容、Footer 排列\n2. 手機和電腦都能正常瀏覽（RWD）\n3. 圖片先用灰色色塊代替\n4. 程式碼加上中文註解"], steps:["打開 GPT 或 Claude，上傳網頁架構圖和 UI 模擬圖","複製下方提示詞，把【】裡的內容換成自己的","生成後把 HTML 存檔，用瀏覽器打開","哪裡跟模擬圖不一樣，就繼續跟 AI 說要怎麼改"]},
+  {id:"hwsubmit", t:"繳交內容與檢查清單", p:[41], steps:["步驟 1：網站類型、目的、賣點、CTA","步驟 2：範例網站紀錄表（至少 5 個）","步驟 3：網頁架構圖","步驟 4：首頁 UI 模擬圖","步驟 5：AI 生成的 HTML 檔，以及瀏覽器打開的截圖"], note:"繳交方式與期限依課堂公告。"},
  ]},
  {id:"info", label:"資源與說明", sub:"參考網站・網頁打不開時", items:[
   {id:"links", t:"參考網站總表", p:[], dl:true},
   {id:"help", t:"資安與防毒說明", p:[], help:true},
  ]},
 ];
+
+const PAGE_TITLES2 = [
+"用 AI 做網站","七個步驟，從想法到上線","步驟 1–3：先規劃，再找參考","步驟 1：確定自己要做什麼類型的網站","範例：林小晴決定做「作品集網站」",
+"步驟 2：到 siteinspire.com 找想要的網頁樣式","步驟 2：看網站時，觀察這些地方","步驟 3：截圖，並把參考網址存下來","範例：找到的參考網站和紀錄","步驟 4：把喜歡的部分拼成一個 UI 初版",
+"步驟 4：UI 初版的檢查清單","範例：林小晴拼出來的 UI 初版","步驟 5–6：交給 AI，再一步步調整","步驟 5：把 UI 初版丟給 AI，生成第一版 HTML","範例：丟給 AI 的提示詞，和生成的第一版",
+"步驟 6：到 motion.kittenjam.com 找動態效果","步驟 6：一次改一個地方，持續更新","範例：分四輪，一次改一件事","範例：加上動態後的版本（v2）","步驟 7：架設到 GitHub Pages",
+"範例：把 v2 放上 GitHub Pages","繳交內容與檢查清單","AI 負責寫程式，你負責做決定"];
+const FX_UI = L("範例：UI 初版","example/portfolio/ui-draft.html","林小晴作品集，標註參考來源 A–D");
+const FX_V1 = L("範例：第一版 v1","example/portfolio/v1.html","AI 生成的第一版，還沒有動態");
+const FX_V2 = L("範例：加動態 v2","example/portfolio/v2.html","開場、逐字浮現、卡片放大、捲動淡入、游標");
+const FREFS = [
+  L("A・Établissements","https://etablissements.studio/","名字置中當 Logo，左右各一個選單"),
+  L("B・Boc.Studio","https://boc.studio/","整片橘色的開場畫面、重點色"),
+  L("C・Frédéric Lord","https://fredericlord.com/","大段自我介紹＋聯絡方式；作品編號"),
+  L("D・Martin Foucaut","https://www.martinfoucaut.com/","細線分格的資訊表"),
+];
+const FP_TPL = "我要做一個【作品集／產品／形象官網】網站，目的是【目的】，CTA 是【按鈕】。\n附上 UI 初版圖，和參考網站網址：【網址】。\n請照 UI 初版做成一個 index.html：\n1. 區塊順序和版面照圖排列\n2. 電腦和手機都能正常瀏覽\n3. 圖片先用色塊代替，程式碼加中文註解";
+const FP_EX = "我要做一個作品集網站，目的是讓實習面試官快速看到我的作品，CTA 是「看作品」和「寄信給我」。\n附上 UI 初版圖，參考網站：etablissements.studio、boc.studio、fredericlord.com、martinfoucaut.com。\n請照 UI 初版做成一個 index.html：\n1. 區塊順序和版面照圖排列\n2. 電腦和手機都能正常瀏覽\n3. 圖片先用色塊代替，程式碼加中文註解";
+const GROUPS2 = [
+ {id:"start", label:"開始", sub:"作業概覽", items:[
+  {id:"intro", t:"作業概覽：七個步驟", p:[1,2], links:[FX_V2], linkNote:"先打開最後完成的範例，讓學生看到目標長什麼樣子。"},
+ ]},
+ {id:"s1", label:"步驟 1 網站類型", sub:"產品・作品集・形象官網", items:[
+  {id:"type", t:"確定要做什麼類型的網站", p:[3,4], steps:["從產品網站、作品集、形象官網選一種","寫下網站的目的","寫下賣點是什麼","寫下 CTA（希望訪客按下的那個按鈕）"]},
+  {id:"ex1", t:"範例：林小晴的作品集", p:[5]},
+ ]},
+ {id:"s2", label:"步驟 2–3 找參考", sub:"siteinspire・截圖・存網址", items:[
+  {id:"siteinspire", t:"到 siteinspire.com 找樣式", p:[6], links:[
+    L("siteinspire","https://www.siteinspire.com/","收錄設計精良的網站，每天更新"),
+    L("siteinspire・Portfolio","https://www.siteinspire.com/websites?categories=portfolio","作品集分類"),
+    L("Awwwards","https://www.awwwards.com/","得獎網站，動態效果多"),
+    L("Land-book","https://land-book.com/","形象頁、產品頁很多"),
+    L("One Page Love","https://onepagelove.com/","一頁式網站專門收錄"),
+  ]},
+  {id:"observe", t:"看網站時要觀察的地方", p:[7], steps:["版面結構：首頁分成幾個區塊","選單：放哪裡、哪一種","配色：主色、輔色、背景","字體：標題和內文的風格","圖片：大圖或小圖、照片或插畫","CTA 與動態：按鈕位置、滑動時的動畫"]},
+  {id:"capture", t:"截圖並存參考網址", p:[8], copy:["截圖檔名｜網址｜參考哪裡｜喜歡的原因"], steps:["整頁截圖：看整體版面和區塊順序","局部截圖：只截想參考的部分","每張截圖都記錄檔名、網址、參考哪裡","整頁截圖：Chrome 按 F12 → Cmd/Ctrl+Shift+P → 輸入 full size screenshot"]},
+  {id:"ex2", t:"範例：四個參考網站", p:[9], links:FREFS, linkNote:"打開網站對照看：每個網站只參考一部分，不是整個照抄。"},
+ ]},
+ {id:"s4", label:"步驟 4 UI 初版", sub:"把喜歡的部分拼起來", items:[
+  {id:"compose", t:"拼出 UI 初版", p:[10], steps:["每個區塊各自找最喜歡的參考","用 Figma、Illustrator 或 Photoshop 排在一張畫布上","放上自己的標題、文字和照片","配色和字體統一"]},
+  {id:"uicheck", t:"UI 初版檢查清單", p:[11], steps:["有完整的區塊：Header、主視覺、內容區、Footer","CTA 很明顯","文字是自己真正的內容","配色不超過 3 種，字體不超過 2 種","每個區塊標註參考來源"]},
+  {id:"ex4", t:"範例：林小晴的 UI 初版", p:[12], links:[FX_UI, ...FREFS]},
+ ]},
+ {id:"s5", label:"步驟 5 AI 生成", sub:"Claude・ChatGPT・Gemini", items:[
+  {id:"ai", t:"把 UI 初版丟給 AI", p:[13,14], copy:[FP_TPL], links:[
+    L("Claude","https://claude.ai/"),L("ChatGPT","https://chatgpt.com/"),L("Gemini","https://gemini.google.com/")],
+    steps:["打開 Claude、ChatGPT 或 Gemini","上傳 UI 初版圖","複製下方提示詞，把【】換成自己的內容","拿到程式碼後存成 index.html，用瀏覽器打開"]},
+  {id:"ex5", t:"範例：提示詞與第一版 v1", p:[15], copy:[FP_EX], links:[FX_V1, FX_UI]},
+ ]},
+ {id:"s6", label:"步驟 6 加動態", sub:"motion.kittenjam.com", items:[
+  {id:"motion", t:"找想要的動態效果", p:[16], links:[L("Motion Library 動態收藏","https://motion.kittenjam.com/","文字、按鈕、卡片群組、圖形、背景、版面、游標")], steps:["打開 motion.kittenjam.com，依分類找效果","點效果名稱，看大的預覽","複製效果的提示詞","貼給 AI，說清楚要套用在哪個區塊"]},
+  {id:"loop", t:"一次改一個地方", p:[17], copy:["請在【哪個區塊】加上這個動態效果：\n【貼上從 motion.kittenjam.com 複製的提示詞】\n只改這個部分，其他地方保持不變。"], steps:["打開網頁看","說出想改的地方","AI 更新程式","另存成新版本 v2、v3……","重複，直到滿意"]},
+  {id:"ex6", t:"範例：四輪修改與 v2", p:[18,19], links:[FX_V1, FX_V2], linkNote:"兩個版本開在不同分頁對照看。v2 一打開會先播開場；把視窗縮窄可以看手機版。",
+   copy:["加一個整片橘色的開場畫面，名字「林小晴」一個字一個字往上浮現，1.6 秒後整片往上滑走。之後主視覺的自我介紹一個字一個字淡入。其他地方不要動。","滑鼠移到作品卡片上時，照片慢慢放大一點點，標題後面出現橘色箭頭。只改作品卡片。","往下捲動時，作品區和關於我區塊從下方淡入。另外把游標換成橘色小圓點，碰到連結會變大。手機上不要顯示這個游標。","手機版 Header 的字會擠在一起，請在手機上隱藏時間，字小一點。"]},
+ ]},
+ {id:"s7", label:"步驟 7 上線", sub:"GitHub Pages・免費空間", items:[
+  {id:"deploy", t:"架設到 GitHub Pages", p:[20], links:[
+    L("GitHub","https://github.com/","建立帳號和 repository"),
+    L("GitHub Pages 說明","https://docs.github.com/pages","官方教學文件"),
+    L("Netlify Drop","https://app.netlify.com/drop","拖曳資料夾上線"),
+    L("Vercel","https://vercel.com/","連結 GitHub 自動更新"),
+    L("Cloudflare Pages","https://pages.cloudflare.com/","免費、速度快")],
+   steps:["登入 GitHub，New 一個公開的 repository","Add file → Upload files，主頁檔名一定要是 index.html","Settings → Pages，Branch 選 main，按 Save","等一兩分鐘，網址是 帳號.github.io/repository 名稱"]},
+  {id:"ex7", t:"範例：v2 上線", p:[21], links:[FX_V2], steps:["把 v2.html 改名成 index.html","上傳到名為 portfolio 的 repository","用手機打開網址檢查版面和動態","之後改版就上傳新的 index.html 蓋掉"]},
+ ]},
+ {id:"submit", label:"繳交", sub:"檢查清單", items:[
+  {id:"checklist", t:"繳交內容與檢查清單", p:[22,23], steps:["步驟 1：網站類型、目的、賣點、CTA","步驟 2–3：參考網站截圖與網址","步驟 4：UI 初版圖（標註參考來源）","步驟 5–6：第一版與最終版 HTML，以及加了哪些動態效果","步驟 7：網站上線的網址"], note:"繳交方式與期限依課堂公告。"},
+ ]},
+ {id:"info", label:"資源與說明", sub:"參考網站・網頁打不開時", items:[
+  {id:"links", t:"參考網站與範例總表", p:[], dl:true},
+  {id:"help", t:"資安與防毒說明", p:[], help:true},
+ ]},
+];
+
+// ===== 期末作業專區：接在課程內容後面 =====
+(()=>{
+  const OFF=PAGE_TITLES.length;
+  PAGE_TITLES.push(...PAGE_TITLES2,"示範 2：土日工房產品頁的 UI 初版","示範 2：產品頁第一版 v1");
+  const groups=GROUPS2.filter(g=>g.id!=="info");
+  groups.forEach(g=>{if(g.id==="start"){g.label="作業說明";g.sub="七個步驟總覽"}g.id="f"+g.id;g.zone="final";g.items.forEach(it=>{it.id="f-"+it.id;it.p=it.p.map(n=>n+OFF)})});
+  groups.push({id:"fshow",zone:"final",label:"示範作品",sub:"兩個完整示範",items:[
+    {id:"f-portfolio",t:"示範 1：林小晴作品集",p:[12,15,19].map(n=>n+OFF),links:[FX_UI,FX_V1,FX_V2,...FREFS],linkNote:"UI 初版 → v1 → v2 依序打開，看作品怎麼一步步長出來。"},
+    {id:"f-product",t:"示範 2：土日工房產品頁",p:[OFF+24,OFF+25],links:[
+      L("範例：UI 初版","example/product/ui-draft.html","晨霧杯產品頁，標註參考來源 A–C"),
+      L("範例：第一版 v1","example/product/v1.html","可切換釉色、加減數量、加入購物車"),
+      L("A・Abel","https://abelfragrance.com/","置中 Logo；滿版大圖，標題放左下角"),
+      L("B・Stereoscope Coffee","https://www.stereoscopecoffee.com/","商品放在淺灰底中間，圓角按鈕切換選項"),
+      L("C・Husk","https://madebyhusk.com/","最上面一條深色公告列")],
+     steps:["網站類型：產品網站，賣手作陶杯「晨霧杯」","參考三個電商網站，各參考一部分","UI 初版標註 A、B、C 和自己設計的部分","第一版 v1 已能切換釉色、加入購物車；還沒有加動態"]},
+  ]});
+  const at=GROUPS.findIndex(g=>g.id==="info");
+  GROUPS.splice(at,0,...groups);
+})();
 
 const IMG = Array.from({length:PAGE_TITLES.length},(_,i)=>`slides/p-${String(i+1).padStart(2,"0")}.webp`);
 const TH = Array.from({length:PAGE_TITLES.length},(_,i)=>`thumbs/p-${String(i+1).padStart(2,"0")}.webp`);
@@ -428,7 +533,7 @@ const range = p=> !p.length ? "" : p.length>1 ? `第 ${p[0]}–${p[p.length-1]} 
 const esc = s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 function buildNav(){
-  nav.innerHTML = GROUPS.map(g=>`<div class="grp" data-g="${g.id}">
+  nav.innerHTML = GROUPS.map((g,gi)=>(g.zone&&!(GROUPS[gi-1]||{}).zone?`<div class="zone-h" id="zoneH">期末作業專區<small>作業說明與示範</small></div>`:"")+`<div class="grp${g.zone?" fz":""}" data-g="${g.id}">
     <div class="grp-h"><b>${esc(g.label)}</b><small>${esc(g.sub)}</small></div>
     ${g.items.map(it=>`<button class="item" type="button" data-id="${it.id}"><i class="dot"></i><span class="nm">${esc(it.t)}</span>${it.k?`<kbd>${esc(it.k)}</kbd>`:""}<span class="st"></span></button>`).join("")}
   </div>`).join("") + `<div class="empty" id="empty" hidden>找不到符合的主題，換個關鍵字試試。</div>`;
@@ -445,7 +550,7 @@ function filter(q){
     });
     gEl.hidden=!vis; if(vis)any=true;
   });
-  $("#empty").hidden=any;
+  $("#empty").hidden=any; const zh=$("#zoneH"); if(zh) zh.hidden=![...document.querySelectorAll(".grp.fz")].some(x=>!x.hidden);
 }
 function card(it){
   const inner=cardInner(it);
@@ -462,7 +567,7 @@ function renderHome(){
     <h1>網頁基礎與前端入門：從網站目的到 DOM tree</h1>
     <p>點選任一主題，直接看那一部分的教學投影片；有參考網站的主題，下方可以直接連出去看範例。左側目錄可隨時切換，也能用搜尋找主題。</p>
     <div class="how"><span>點投影片可放大</span><span>← → 鍵切換主題</span><span>共 ${PAGE_TITLES.length} 頁・${ALL.length} 個主題</span></div><p class="help-line">網頁打不開、顯示不安全或圖片出不來？看 <a href="#help">資安與防毒說明</a>。</p></div>
-    ${GROUPS.map(g=>`<section class="sec"><div class="sec-h"><h2>${esc(g.label)}</h2><small>${esc(g.sub)}</small></div><div class="grid">${g.items.map(card).join("")}</div></section>`).join("")}`;
+    ${GROUPS.map((g,gi)=>(g.zone&&!(GROUPS[gi-1]||{}).zone?`<div class="zone-banner"><b>期末作業專區</b><span>以下是期末作業的說明、步驟與示範作品，和上面的課程內容分開。</span></div>`:"")+`<section class="sec${g.zone?" fz":""}"><div class="sec-h"><h2>${esc(g.label)}</h2><small>${esc(g.sub)}</small></div><div class="grid">${g.items.map(card).join("")}</div></section>`).join("")}`;
   view.querySelectorAll(".card").forEach(c=>c.onclick=()=>go(c.dataset.id));
   $("#tbTitle").textContent="網頁基礎與前端入門";
   markAll();
@@ -607,7 +712,7 @@ function renderTopic(it){
   if(it.help) return renderHelp(it);
   const i=ALL.indexOf(it), prev=ALL[i-1], next=ALL[i+1];
   pIdx = startLast ? it.p.length-1 : 0; startLast=false;
-  view.innerHTML = `<div class="eyebrow">${esc(it.g.label)}</div>
+  view.innerHTML = `<div class="eyebrow">${it.g.zone?`<span class="zone-badge">期末作業專區</span>`:""}${esc(it.g.label)}</div>
     <h1>${esc(it.t)}</h1>
     <div class="meta"><span>${range(it.p)}・共 ${it.p.length} 頁</span>${it.p.length>1?`<span class="unit-teach">${teachBox(it.p,"整個單元已教過")}</span>`:""}${it.k?`<span>快捷鍵 <span class="kbd">${esc(it.k)}</span></span>`:""}</div>
     ${it.p.length>1?`<div class="chips">${it.p.map((n,k)=>`<button class="chip" type="button" data-k="${k}">${VIDEOS[n]?"▶ ":""}${n}・${esc(PAGE_TITLES[n-1])}</button>`).join("")}</div>`:""}
