@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>UI 初版｜晨霧杯產品頁</title>
+<style>
+  :root{--bg:#efede8;--card:#f7f6f2;--ink:#1f1d1a;--muted:#6f6a62;--line:#d9d5cc;--accent:#b5532f;--tag:#0071e3;
+    --sans:"PingFang TC","Noto Sans TC",system-ui,sans-serif;--serif:"Songti TC","Noto Serif TC",Georgia,serif}
+  *{box-sizing:border-box}
+  body{margin:0;background:#e6e4df;font-family:var(--sans);color:var(--ink);padding:40px}
+  .board{width:1240px;margin:0 auto;display:grid;grid-template-columns:860px 1fr;gap:64px;align-items:start}
+  .page{background:var(--bg);box-shadow:0 10px 40px rgba(0,0,0,.12)}
+  .z{position:relative;outline:2px dashed rgba(0,113,227,.55);outline-offset:-2px}
+  .tag{position:absolute;right:-42px;top:6px;background:var(--tag);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px}
+  .notice{background:var(--ink);color:#f7f6f2;font-size:10px;letter-spacing:.08em;padding:6px 0;white-space:nowrap;overflow:hidden}
+  .notice span{margin:0 26px}
+  header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:12px 24px;border-bottom:1px solid var(--line);font-size:11px;letter-spacing:.1em}
+  header div:last-child{text-align:right}
+  .logo{font-family:var(--serif);font-size:20px;letter-spacing:.2em}
+  .hero{height:330px;display:flex;align-items:flex-end;padding:28px 24px;color:#fff;background:radial-gradient(120% 90% at 70% 30%,#c9c2b4 0%,#8d8576 55%,#4a453d 100%);position:relative}
+  .hero .ph{position:absolute;right:90px;top:50px;width:190px;height:190px;border:2px dashed rgba(255,255,255,.7);border-radius:6px;display:grid;place-items:center;font-size:12px}
+  .hero h1{font-family:var(--serif);font-weight:500;font-size:30px;line-height:1.3;margin:0 0 8px}
+  .hero p{margin:0 0 12px;font-size:12px;opacity:.9}
+  .hero u{font-size:12px;letter-spacing:.12em}
+  .show{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;padding:44px 24px}
+  .stage{background:#dcd9d2;border-radius:4px;aspect-ratio:1/1;display:grid;place-items:center;color:var(--muted);font-size:12px}
+  .stage svg{width:55%}
+  .buy .en{font-size:9px;letter-spacing:.3em;color:var(--muted)}
+  .buy h2{font-family:var(--serif);font-weight:500;font-size:24px;margin:0}
+  .buy .pr{font-size:17px;margin:8px 0}
+  .buy p{font-size:11px;color:var(--muted);margin:0 0 12px;line-height:1.6}
+  .pills{display:flex;gap:6px;margin:6px 0 12px}
+  .pills i{font-style:normal;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 10px;font-size:11px}
+  .pills i:first-child{border-color:var(--ink);background:#fff}
+  .qty{border:1px solid var(--line);border-radius:99px;width:90px;text-align:center;font-size:12px;padding:5px;margin-bottom:12px;background:var(--card)}
+  .add{background:var(--accent);color:#fff;border-radius:99px;text-align:center;padding:10px;font-size:13px;letter-spacing:.1em}
+  .lb{font-size:10px;color:var(--muted)}
+  .feat{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:0 24px 36px}
+  .feat div{background:var(--card);border-radius:4px;padding:16px;font-size:11px;color:var(--muted)}
+  .feat b{display:block;color:var(--accent);font-size:9px;letter-spacing:.2em}
+  .feat h3{font-family:var(--serif);font-weight:500;font-size:15px;margin:2px 0 4px;color:var(--ink)}
+  .spec{padding:0 24px 32px;font-size:11px}
+  .spec h2{font-size:10px;letter-spacing:.2em;font-weight:500;border-top:1px solid var(--ink);padding-top:8px;margin:0}
+  .spec div{display:grid;grid-template-columns:90px 1fr;border-bottom:1px solid var(--line);padding:7px 0}
+  .spec span{color:var(--muted)}
+  footer{display:flex;justify-content:space-between;padding:12px 24px;border-top:1px solid var(--line);font-size:10px;color:var(--muted)}
+  .notes{display:flex;flex-direction:column;gap:14px}
+  .notes h2{font-size:22px;margin:0 0 4px}
+  .notes p.s{margin:0;color:#6e6e73;font-size:14px}
+  .n{background:#fff;border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.6}
+  .n b{display:inline-block;background:var(--tag);color:#fff;border-radius:99px;padding:1px 9px;font-size:12px;margin-right:6px}
+  .n span{color:#6e6e73;display:block;font-size:13px;margin-top:2px}
+  .pal{display:flex;gap:8px;margin-top:6px}.pal i{width:34px;height:34px;border-radius:8px;display:block;border:1px solid rgba(0,0,0,.08)}
+</style></head><body>
+<div class="board">
+  <div class="page">
+    <div class="z"><span class="tag">C</span><div class="notice"><span>全館滿 NT$1,500 免運</span><span>每週三、六出貨</span><span>每一只杯子都是手拉坯，形狀略有不同</span></div></div>
+    <div class="z"><span class="tag">A</span><header><div>商品　關於工房</div><div class="logo">土日工房</div><div>搜尋　購物車（0）</div></header></div>
+    <div class="z"><span class="tag">A</span><section class="hero"><div class="ph">商品情境照</div><div><h1>晨霧杯<br>每天早上的第一杯</h1><p>手拉坯成形、霧面釉色，握在手裡剛剛好的 280ml。</p><u>立即購買 →</u></div></section></div>
+    <div class="z"><span class="tag">B</span><section class="show">
+      <div class="stage"><svg viewBox="0 0 200 200"><path d="M48 62h104l-8 96c-1 10-9 18-19 18H75c-10 0-18-8-19-18z" fill="#e9e6df"/><path d="M150 84c26 0 30 42 0 44" fill="none" stroke="#e9e6df" stroke-width="11" stroke-linecap="round"/></svg></div>
+      <div class="buy"><div class="en">MORNING MIST CUP</div><h2>晨霧杯</h2><div class="pr">NT$880</div><p>每天早上的咖啡、熱茶都適合。杯緣薄、口感順。</p>
+        <div class="lb">釉色</div><div class="pills"><i>霧白</i><i>青灰</i><i>赤陶</i></div><div class="lb">數量</div><div class="qty">−　1　＋</div><div class="add">加入購物車</div></div>
+    </section></div>
+    <div class="z"><span class="tag">自己</span><section class="feat">
+      <div><b>01</b><h3>手拉坯成形</h3>杯身留著淡淡的指痕</div><div><b>02</b><h3>霧面釉色</h3>不反光、三種顏色</div><div><b>03</b><h3>剛好的 280ml</h3>一杯手沖咖啡的量</div>
+    </section>
+    <section class="spec"><h2>商品規格 SPEC</h2><div><span>尺寸</span>口徑 8cm・高 9cm</div><div><span>容量</span>約 280ml</div><div><span>材質</span>陶土・無鉛釉</div></section></div>
+    <footer><span>© 2026 土日工房</span><span>hello@example.com</span></footer>
+  </div>
+  <div class="notes">
+    <div><h2>UI 初版</h2><p class="s">土日工房「晨霧杯」產品頁（電腦版）</p></div>
+    <div class="n"><b>A</b>Abel<span>選單、置中 Logo、購物車排一列；滿版大圖，標題和購買連結放左下角</span></div>
+    <div class="n"><b>B</b>Stereoscope Coffee<span>商品放在淺灰底的正中間；用圓角按鈕切換選項</span></div>
+    <div class="n"><b>C</b>Husk<span>最上面一條深色公告列，放免運和出貨資訊</span></div>
+    <div class="n"><b>自己</b>特色＋規格<span>三個賣點卡片，加上規格表</span></div>
+    <div class="n">配色<div class="pal"><i style="background:#efede8"></i><i style="background:#1f1d1a"></i><i style="background:#b5532f"></i></div><span>淺灰米色底・深色字・赤陶色 CTA</span></div>
+  </div>
+</div>
+</body></html>
